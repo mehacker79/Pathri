@@ -172,7 +172,7 @@ ul.errs{margin:8px 0 0;padding-left:18px;line-height:1.6}
 .minicart{display:none}
 @media(min-width:1200px){
   .shop-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-  .minicart{display:block;position:sticky;top:calc(var(--tbh) + 16px);background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+  .minicart{display:block;position:sticky;z-index:21;top:calc(var(--tbh) + 16px);background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
 }
 .mc-h{display:flex;justify-content:space-between;align-items:center}
 .mc-i{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-top:1px solid #EFE9DB;font-size:13px}
@@ -1723,4 +1723,4 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 })();
 </script>
 </body>
-  </html>
+</html>
