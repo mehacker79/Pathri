@@ -18,7 +18,7 @@
   --white:#fff;
   --shadow:0 1px 2px rgba(31,36,33,.06),0 8px 24px rgba(31,36,33,.05);
   --shadow-lg:0 20px 50px rgba(31,36,33,.22);
-  --r:20px;--bottom:72px;
+  --r:20px;--bottom:72px;--tbh:120px;--mpad:16px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -30,8 +30,10 @@ p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 svg{display:block;flex:none}
+a{color:inherit}
 :focus-visible{outline:3px solid #7FC59A;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
 
 /* ---------- shell ---------- */
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -53,19 +55,21 @@ svg{display:block;flex:none}
 .roles button[aria-pressed=true]{background:var(--white);color:var(--green);font-weight:700;box-shadow:0 1px 2px rgba(31,36,33,.12)}
 .layout{flex:1;display:flex;min-width:0}
 .sidebar{display:none}
-main{flex:1;min-width:0;padding:16px 16px calc(var(--bottom) + 28px);outline:0}
+main{flex:1;min-width:0;padding:16px var(--mpad) calc(var(--bottom) + 96px);outline:0}
 .page{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--bottom);padding:6px 4px env(safe-area-inset-bottom);background:var(--white);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.bottomnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);min-height:56px;padding:0}
+.bottomnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);min-height:56px;padding:0;position:relative}
 .bottomnav button[aria-current=page]{color:var(--green);font-weight:700}
 .bottomnav button[aria-current=page] svg{fill:var(--green-t)}
+.cbadge{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 10px/18px 'Plus Jakarta Sans',sans-serif;padding:0 5px;text-align:center}
+.bottomnav .cbadge{position:absolute;top:2px;left:50%;margin-left:6px}
 @media(min-width:900px){
-  :root{--bottom:0px}
+  :root{--bottom:0px;--mpad:32px}
   .app{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto auto 1fr;min-height:100vh}
   .layout{display:contents}
   .banner{grid-column:2;grid-row:1}
   .topbar{grid-column:2;grid-row:2;padding:16px 32px;flex-wrap:nowrap}
-  main{grid-column:2;grid-row:3}
+  main{grid-column:2;grid-row:3;padding-bottom:48px}
   .topbar .brand{display:none}
   .roles{order:0;width:auto}
   .roles button{flex:none;padding:0 14px}
@@ -73,8 +77,8 @@ main{flex:1;min-width:0;padding:16px 16px calc(var(--bottom) + 28px);outline:0}
   .sidebar .brand{padding:0 8px 20px}
   .sidebar button.nav{height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink2);display:flex;align-items:center;gap:12px;padding:0 12px;font-weight:600;font-size:14px;text-align:left;width:100%}
   .sidebar button.nav[aria-current=page]{background:var(--green-t);color:var(--green-d);font-weight:700}
+  .sidebar button.nav .cbadge{margin-left:auto}
   .sidebar .note{margin-top:auto;padding:12px;border-radius:14px;background:var(--orange-t);color:var(--orange-d);font-size:12px;line-height:1.45}
-  main{padding:28px 32px 48px}
   .bottomnav{display:none}
   h1{font-size:32px}
 }
@@ -102,7 +106,7 @@ body[data-role=admin] .sidebar button.nav[aria-current=page]{background:var(--gr
 .btn.outline{background:var(--white);color:var(--green);border:1.5px solid var(--green)}
 .btn.ghost{background:var(--cream2);color:var(--ink)}
 .btn.danger{background:var(--red);color:#fff}
-.btn.sm{min-height:36px;padding:0 14px;font-size:13px;border-radius:12px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:12px}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -115,22 +119,6 @@ body[data-role=admin] .sidebar button.nav[aria-current=page]{background:var(--gr
 .express{border-radius:20px;background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .express .ico{background:var(--red);color:#fff;width:40px;height:40px}
 .express h3{color:#fff}.express p{font-size:12px;color:#D9DDD9;margin-top:2px}
-.search{height:48px;border-radius:16px;background:var(--white);box-shadow:0 1px 3px rgba(31,36,33,.1);border:0;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted);font-size:14px;width:100%;text-align:left}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cat{border:0;background:transparent;padding:0;text-align:center;font-size:11.5px;font-weight:600;line-height:1.2}
-.cat .tile{height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-.cat .tile.g{background:var(--green-t);color:var(--green)}.cat .tile.o{background:var(--orange-t);color:#A84A0F}
-.cat[aria-pressed=true] .tile{outline:2.5px solid var(--green)}
-@media(min-width:900px){.cats{grid-template-columns:repeat(7,minmax(0,1fr))}.cat{font-size:13px}.cat .tile{height:76px}}
-.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:700px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){.prods{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.prod{background:var(--white);border-radius:20px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-.prod .ph{height:72px;border-radius:14px;background:#F3EAD3;display:flex;align-items:center;justify-content:center;font:800 24px 'Bricolage Grotesque',sans-serif;color:#9A8660}
-.prod .nm{font-size:13px;font-weight:600;line-height:1.3}
-.prod .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.prod .pr b{font-size:15px}
-.add{min-height:36px;padding:0 14px;border:1.5px solid var(--green);border-radius:10px;background:var(--green-t);color:var(--green-d);font-weight:700;font-size:12px}
 .stat{background:var(--white);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
 .stat .l{font-size:12px;color:var(--muted);font-weight:600}
 .stat .v{font:800 28px 'Bricolage Grotesque',sans-serif;margin-top:2px}
@@ -144,14 +132,20 @@ body[data-role=admin] .sidebar button.nav[aria-current=page]{background:var(--gr
 .empty b{display:block;font-size:15px}
 .empty p{font-size:13px;color:var(--muted);margin-top:4px}
 .empty .btn{margin-top:14px}
+.empty.big{padding:32px 20px}
+.empty.big .ring{width:112px;height:112px;border-radius:50%;background:var(--green-t);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:var(--green);position:relative}
+.empty.big .ring i{position:absolute;right:4px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--orange-t);color:#A84A0F;display:flex;align-items:center;justify-content:center;font-style:normal}
+.empty.big b{font:800 22px 'Bricolage Grotesque',sans-serif}
+.empty.big p{font-size:14px}
 .skel{border-radius:12px;background:linear-gradient(90deg,var(--cream2),var(--cream3),var(--cream2));background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}*{scroll-behavior:auto!important}}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--white)}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+table.wide{min-width:820px}
 th{text-align:left;font-size:11px;letter-spacing:.05em;color:var(--muted);padding:10px 14px;background:var(--cream);font-weight:700;text-transform:uppercase}
 td{padding:10px 14px;border-top:1px solid #EFE9DB;vertical-align:middle}
-td.num,th.num{text-align:right}
+td.num,th.num{text-align:right;white-space:nowrap}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px;border-top:1px solid #EFE9DB}
 .kv:first-child{border-top:0}
 .kv span:first-child{color:var(--muted)}.kv b{text-align:right;word-break:break-word}
@@ -160,6 +154,10 @@ form.f{display:flex;flex-direction:column;gap:14px}
 .fld input,.fld select,.fld textarea{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);font-size:15px}
 .fld textarea{min-height:84px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green);outline:0}
+.fld .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.f2{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.f3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.f2,.f3{grid-template-columns:minmax(0,1fr)}}
 .drop{border:2px dashed #D8CFBB;border-radius:18px;padding:20px;text-align:center;background:var(--cream)}
 .drop.over{border-color:var(--green);background:var(--green-t)}
 pre.json{margin:0;max-height:260px;overflow:auto;background:var(--ink);color:#E6E9E6;padding:14px;border-radius:14px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
@@ -167,6 +165,96 @@ ul.errs{margin:8px 0 0;padding-left:18px;line-height:1.6}
 .cols2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4.resp{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .g4.resp{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- shopping (Phase 2) ---------- */
+.shop-grid{display:block}
+.shop-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.minicart{display:none}
+@media(min-width:1200px){
+  .shop-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  .minicart{display:block;position:sticky;top:calc(var(--tbh) + 16px);background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+}
+.mc-h{display:flex;justify-content:space-between;align-items:center}
+.mc-i{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-top:1px solid #EFE9DB;font-size:13px}
+.mc-i:first-of-type{border-top:0}
+.sbar{position:sticky;top:var(--tbh);z-index:20;margin:0 calc(var(--mpad) * -1);padding:8px var(--mpad);background:rgba(250,246,238,.96)}
+.sfield{position:relative}
+.sfield input{width:100%;height:48px;border:2px solid transparent;border-radius:16px;background:var(--white);box-shadow:0 1px 3px rgba(31,36,33,.12);padding:0 44px;font-size:15px}
+.sfield input:focus{border-color:var(--green);outline:0}
+.sfield .si{position:absolute;left:14px;top:13px;color:var(--muted);pointer-events:none}
+.sfield .sx{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:16px}
+.sugg{position:absolute;left:0;right:0;top:54px;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:25}
+.sugg:empty{display:none}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #EFE9DB;text-decoration:none;color:inherit;min-height:56px}
+.srow:first-child{border-top:0}
+.srow:hover,.srow:focus-visible{background:var(--cream)}
+.srow mark,.pn mark{background:var(--orange-t);color:var(--orange-d);border-radius:3px;padding:0 1px}
+.srow .nm{font-size:14px;font-weight:600;line-height:1.25}
+.srow.all{color:var(--green);font-weight:700;font-size:14px}
+.th{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.th svg{width:30px;height:30px}.th img{width:100%;height:100%;object-fit:cover}
+.tg{background:var(--green-t)}.to{background:var(--orange-t)}.tc{background:#F3EAD3}
+.crow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.crow::-webkit-scrollbar{display:none}
+.cchip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.cchip[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+.tailor{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--orange-t);text-decoration:none;color:var(--orange-d)}
+.tailor .ico{background:#fff;color:#A84A0F}
+.tailor h3{color:var(--orange-d);font-size:15px}.tailor p{font-size:12px}
+.tailor .chip{background:#fff;color:#A84A0F;margin-left:auto}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls select{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);font-weight:600;font-size:13px}
+.swbtn{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.swbtn[aria-checked=true]{background:var(--green-t);border:1.5px solid var(--green);color:var(--green-d);font-weight:700}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.prods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1500px){.prods{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.prod{background:var(--white);border-radius:20px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;position:relative}
+.prod .lnk{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:inherit;flex:1}
+.prod.off{opacity:.8}
+.pimg{height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pimg svg{width:64px;height:64px}.pimg img{width:100%;height:100%;object-fit:cover}
+.prod.off .pimg{filter:grayscale(.6)}
+.badge{position:absolute;top:6px;left:6px;height:22px;padding:0 8px;border-radius:999px;font:700 10px/22px 'Plus Jakarta Sans',sans-serif;z-index:1}
+.badge.low{background:var(--orange-t);color:var(--orange-d)}.badge.out{background:var(--ink);color:#fff}
+.pn{font-size:13px;font-weight:600;line-height:1.25}
+.pu{font-size:12px;color:var(--muted)}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;min-height:40px}
+.pr b{font-size:15px}
+.add{min-height:40px;padding:0 16px;border:1.5px solid var(--green);border-radius:11px;background:var(--green-t);color:var(--green-d);font-weight:700;font-size:12px}
+.oos{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:10px;background:var(--cream2);color:var(--muted);font-weight:700;font-size:11px}
+.step{display:inline-flex;align-items:center;height:40px;border-radius:11px;background:var(--green);color:#fff}
+.step button{width:38px;height:40px;border:0;background:transparent;color:#fff;font:700 18px 'Plus Jakarta Sans',sans-serif}
+.step span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
+.step.light{background:var(--green-t);color:var(--green-d)}.step.light button{color:var(--green-d)}
+#floatCart{position:fixed;left:12px;right:12px;bottom:calc(var(--bottom) + 10px);z-index:29}
+#floatCart a{display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto;min-height:56px;padding:0 18px;border-radius:18px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(24,122,65,.35)}
+@media(min-width:900px){#floatCart{left:260px}}
+@media(min-width:1200px){#floatCart{display:none!important}}
+.stickybar{position:fixed;left:0;right:0;bottom:var(--bottom);z-index:25;padding:10px 16px;background:var(--cream);border-top:1px solid var(--line)}
+.stickybar .inner{max-width:1120px;margin:0 auto;display:flex;gap:12px;align-items:center}
+@media(min-width:900px){.stickybar{position:static;padding:0;background:none;border:0}}
+.detail{display:grid;gap:18px}
+@media(min-width:900px){.detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.dimg{height:260px;border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.dimg svg{width:160px;height:160px}.dimg img{width:100%;height:100%;object-fit:cover}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:var(--white);box-shadow:0 1px 3px rgba(31,36,33,.12);display:flex;align-items:center;justify-content:center}
+.cline{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #EFE9DB}
+.cline:first-child{border-top:0}
+.cline .th{width:56px;height:56px}.cline .th svg{width:38px;height:38px}
+.cline .nm{font-size:14px;font-weight:600;line-height:1.25}
+.lt{text-align:right}.lt b{font-size:15px;display:block}
+.lnkbtn{border:0;background:transparent;color:var(--red-d);font-weight:600;font-size:12px;padding:6px 0;min-height:36px}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;border:0;background:#C9C2B0;padding:0;vertical-align:middle}
+.sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .12s}
+.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true] i{left:21px}
+@media(prefers-reduced-motion:reduce){.sw i{transition:none}}
+.in{width:88px;min-height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:13px}
+.in.low{border-color:#F7D9BE;background:var(--orange-t)}.in.zero{border-color:#F4C9C9;background:var(--red-t)}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters input[type=search]{flex:1;min-width:180px;min-height:44px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
+.filters select{min-height:44px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;font-weight:600}
 
 /* ---------- modal & toast ---------- */
 .backdrop{position:fixed;inset:0;z-index:100;background:rgba(31,36,33,.5);display:flex;align-items:flex-end;justify-content:center;padding:0;animation:fade .15s ease-out}
@@ -181,7 +269,7 @@ ul.errs{margin:8px 0 0;padding-left:18px;line-height:1.6}
 .m-actions .btn{flex:1}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(16px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.backdrop,.modal,.toast{animation:none!important}}
-#toastRoot{position:fixed;z-index:200;left:12px;right:12px;bottom:calc(var(--bottom) + 12px);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+#toastRoot{position:fixed;z-index:200;left:12px;right:12px;bottom:calc(var(--bottom) + 76px);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{pointer-events:auto;width:100%;max-width:420px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 10px 10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(31,36,33,.25);animation:up .2s ease-out;font-size:13.5px;font-weight:600}
 .toast .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
 .toast.success .dot{background:var(--green)}.toast.error .dot{background:var(--red)}.toast.info .dot{background:var(--orange);color:var(--ink)}
@@ -201,6 +289,7 @@ ul.errs{margin:8px 0 0;padding-left:18px;line-height:1.6}
       <div class="page"><div class="skel" style="height:56px"></div><div class="skel" style="height:120px"></div><div class="skel" style="height:200px"></div></div>
     </main>
   </div>
+  <div id="floatCart" aria-live="polite"></div>
   <nav class="bottomnav" id="bottomnav" aria-label="Main navigation"></nav>
 </div>
 <div id="modalRoot"></div>
@@ -211,26 +300,27 @@ ul.errs{margin:8px 0 0;padding-left:18px;line-height:1.6}
 'use strict';
 
 /* =====================================================================
-   PATHRI DELIVERY — Phase 1: core foundation
+   PATHRI DELIVERY — Phase 2: catalog, product management, search, cart
    Single file. Vanilla JS. LocalStorage "database" behind one DB service.
    DEMO MODE: data lives only in this browser. Role switching is a
-   development aid, NOT authentication.
+   development aid, NOT authentication. All prices and shops are demo data.
    ===================================================================== */
 
 const APP_ID = 'pathri-delivery';
-const APP_VERSION = 'phase-1';
-const DB_VERSION = 1;          // bump when the data shape changes, and add a MIGRATIONS entry
+const APP_VERSION = 'phase-2';
+const DB_VERSION = 2;          // v2 = catalog fields (isAvailable, stock, shopId, image, description…) + demo catalog
 const BACKUP_FORMAT = 1;
-const KEYS = { db:'pathri.db', ui:'pathri.ui', pre:'pathri.prerestore', corrupt:'pathri.db.corrupt.' };
+const KEYS = { db:'pathri.db', ui:'pathri.ui', pre:'pathri.prerestore', corrupt:'pathri.db.corrupt.', cart:'pathri.cart' };
 const COLLECTIONS = ['products','categories','shops','orders','users','riders','transactions','tracking','settings'];
 const ID_PREFIX = { products:'prod', categories:'cat', shops:'shop', orders:'ord', users:'usr', riders:'rdr', transactions:'txn', tracking:'trk', settings:'set' };
 const DEMO_USER = 'usr_demo_customer', DEMO_RIDER = 'rdr_demo', SETTINGS_ID = 'settings_main';
+const MAX_QTY = 99, LOW_STOCK = 5;
 
 /* Light schema: 'type' required, 'type?' optional. Extra fields are allowed so
    later phases can add fields without breaking old backups. */
 const SCHEMAS = {
-  products:{name:'string',price:'number?',categoryId:'string?',unit:'string?',active:'boolean?'},
-  categories:{name:'string',icon:'string?',tone:'string?',order:'number?'},
+  products:{name:'string',price:'number?',categoryId:'string?',sub:'string?',description:'string?',unit:'string?',image:'string?',art:'string?',stock:'number?',shopId:'string?',isAvailable:'boolean?',popular:'boolean?'},
+  categories:{name:'string',short:'string?',icon:'string?',tone:'string?',order:'number?',description:'string?',subs:'array?',kind:'string?',hidden:'boolean?',comingSoon:'boolean?'},
   shops:{name:'string',phone:'string?',address:'string?',active:'boolean?'},
   orders:{status:'string',customerId:'string?',riderId:'string?',total:'number?',items:'array?'},
   users:{name:'string',role:'string',phone:'string?',address:'string?'},
@@ -240,13 +330,134 @@ const SCHEMAS = {
   settings:{}
 };
 
-/* Safe migrations: key = target version. Each fn receives the whole store
-   {meta, collections} and returns it. Example for the future:
-   2: s => { s.collections.products.forEach(p => { if(p.unit==null) p.unit=''; }); return s; } */
-const MIGRATIONS = {};
+/* ---------- demo catalog definitions ---------- */
+const CATEGORY_DEFS = [
+  {id:'cat_general',name:'General Store',short:'General Store',icon:'bag',tone:'g',order:1,kind:'products',description:'Rice, dal, sugar, oil, kirana, biscuits and snacks',subs:['Rice & Grains','Dal & Pulses','Sugar & Salt','Oil & Ghee','Kirana','Biscuits & Snacks']},
+  {id:'cat_stationery',name:'School & Office Stationery',short:'Stationery',icon:'doc',tone:'o',order:2,kind:'products',description:'Bags, pens, pencils, notebooks, registers, files, erasers and geometry boxes',subs:['Bags','Pens','Pencils','Notebooks & Registers','Files & Folders','Erasers & Geometry']},
+  {id:'cat_cleaning',name:'Cleaning & Household',short:'Cleaning',icon:'flask',tone:'g',order:3,kind:'products',description:'Detergent, phenyl, floor cleaner, broom, mop, dishwash, scrubbers and garbage bags',subs:['Detergent','Floor & Toilet','Dishwash','Brooms & Mops','Scrubbers','Garbage Bags']},
+  {id:'cat_wedding',name:'Wedding & Shadi Material',short:'Wedding',icon:'heart',tone:'o',order:4,kind:'products',description:'Gift packing, ribbons, decorative paper, carry bags and wedding packaging',subs:['Gift Packing','Ribbons','Decorative Paper','Carry Bags','Wedding Packaging']},
+  {id:'cat_festival',name:'Festival & Diwali',short:'Festival',icon:'sparkle',tone:'o',order:5,kind:'products',description:'Diyas, rangoli, lights, pooja essentials, torans and decorative items',subs:['Diyas','Rangoli','Lights','Pooja Essentials','Torans & Decor']},
+  {id:'cat_tailoring',name:'Home Tailoring',short:'Tailoring',icon:'scissors',tone:'g',order:6,kind:'service',comingSoon:true,description:'Cloth pickup, stitching and delivery at home',subs:[]}
+];
+const SHOP_DEFS = [
+  {id:'shop_demo_kirana',name:'Sample Kirana Store (demo)',phone:'',address:'Main Road, Pathri',active:true,demo:true},
+  {id:'shop_demo_stationery',name:'Sample Stationery Mart (demo)',phone:'',address:'Market Lane, Pathri',active:true,demo:true},
+  {id:'shop_demo_gifts',name:'Sample Gift & Decor House (demo)',phone:'',address:'Station Road, Pathri',active:true,demo:true}
+];
+const SHOP_FOR_CAT = {cat_general:'shop_demo_kirana',cat_stationery:'shop_demo_stationery',cat_cleaning:'shop_demo_kirana',cat_wedding:'shop_demo_gifts',cat_festival:'shop_demo_gifts'};
+/* [name, subcategory, price ₹, unit, art, stock, description, popular] */
+const SEED_GROUPS = [
+ ['cat_general',[
+  ['Rice','Rice & Grains',65,'1 kg','sack',120,'Everyday long-grain rice for daily meals.',1],
+  ['Basmati rice','Rice & Grains',120,'1 kg','sack',60,'Aromatic long-grain basmati for biryani and pulao.'],
+  ['Wheat flour (atta)','Rice & Grains',235,'5 kg','sack',40,'Whole wheat flour for soft rotis.',1],
+  ['Poha','Rice & Grains',40,'500 g','packet',50,'Thick flattened rice for a quick breakfast.'],
+  ['Toor dal','Dal & Pulses',165,'1 kg','sack',45,'Split pigeon peas, a staple for daily dal.',1],
+  ['Moong dal','Dal & Pulses',140,'1 kg','sack',35,'Yellow split moong, light and easy to cook.'],
+  ['Chana dal','Dal & Pulses',95,'1 kg','sack',30,'Split chickpeas for dal, snacks and sweets.'],
+  ['Sugar','Sugar & Salt',48,'1 kg','sack',150,'Fine white sugar for tea and sweets.',1],
+  ['Salt','Sugar & Salt',22,'1 kg','packet',100,'Iodised table salt.'],
+  ['Sunflower oil','Oil & Ghee',140,'1 L','jar',70,'Refined sunflower oil for everyday cooking.'],
+  ['Groundnut oil','Oil & Ghee',185,'1 L','jar',25,'Groundnut oil with a rich flavour for frying.'],
+  ['Tea powder','Kirana',110,'250 g','packet',55,'Strong CTC tea for daily chai.'],
+  ['Glucose biscuits','Biscuits & Snacks',20,'200 g','packet',90,'Crisp sweet biscuits, great with tea.',1],
+  ['Namkeen mixture','Biscuits & Snacks',55,'250 g','packet',40,'Crunchy spicy mixture for snack time.'],
+  ['Potato chips','Biscuits & Snacks',20,'52 g','packet',3,'Salted potato chips. Low-stock demo item.']
+ ]],
+ ['cat_stationery',[
+  ['Pencil, HB','Pencils',5,'1 piece','pencil',500,'Smooth HB pencil for school and office.',1],
+  ['Pen, blue','Pens',10,'1 piece','pen',400,'Ball pen with blue ink.',1],
+  ['Pen, red','Pens',10,'1 piece','pen',300,'Ball pen with red ink.'],
+  ['Gel pen','Pens',15,'1 piece','pen',200,'Smooth-writing gel pen.'],
+  ['Marker pen','Pens',30,'1 piece','pen',80,'Permanent marker for boards and boxes.'],
+  ['Notebook, 172 pages','Notebooks & Registers',40,'1 piece','notebook',150,'Single-line ruled notebook.',1],
+  ['Notebook, 100 pages','Notebooks & Registers',25,'1 piece','notebook',200,'Handy 100-page ruled notebook.'],
+  ['Register, 200 pages','Notebooks & Registers',90,'1 piece','register',60,'Hard-bound register for accounts and notes.'],
+  ['School bag','Bags',350,'1 piece','bag',12,'Padded school bag with two compartments.',1],
+  ['Office backpack','Bags',550,'1 piece','bag',0,'Laptop-friendly backpack. Out-of-stock demo item.'],
+  ['Plastic file folder','Files & Folders',25,'1 piece','folder',100,'Clear plastic folder for documents.'],
+  ['Spiral file','Files & Folders',45,'1 piece','folder',70,'Spiral-bound file with 20 pockets.'],
+  ['Eraser','Erasers & Geometry',5,'1 piece','eraser',300,'Soft dust-free eraser.'],
+  ['Sharpener','Erasers & Geometry',5,'1 piece','eraser',300,'Metal blade pencil sharpener.'],
+  ['Geometry box','Erasers & Geometry',120,'1 box','box',45,'Compass, divider, set squares and protractor.'],
+  ['Ruler, 30 cm','Erasers & Geometry',15,'1 piece','box',120,'Clear 30 cm plastic ruler.']
+ ]],
+ ['cat_cleaning',[
+  ['Detergent powder','Detergent',110,'1 kg','bottle',80,'Everyday washing powder for clothes.',1],
+  ['Detergent bar','Detergent',25,'250 g','packet',150,'Washing bar for hand wash.'],
+  ['Phenyl','Floor & Toilet',70,'1 L','bottle',60,'Floor disinfectant with a fresh smell.'],
+  ['Floor cleaner','Floor & Toilet',95,'1 L','bottle',4,'Lemon floor cleaner for tiles. Low-stock demo item.',1],
+  ['Toilet cleaner','Floor & Toilet',85,'500 ml','bottle',50,'Thick toilet cleaning liquid.'],
+  ['Dishwash liquid','Dishwash',99,'500 ml','bottle',65,'Lemon dishwash liquid.'],
+  ['Dishwash bar','Dishwash',25,'1 piece','packet',120,'Dishwash bar for utensils.'],
+  ['Broom, soft','Brooms & Mops',80,'1 piece','broom',40,'Soft broom for indoor sweeping.'],
+  ['Floor mop','Brooms & Mops',150,'1 piece','broom',25,'Cotton floor mop with a long handle.'],
+  ['Scrub pad','Scrubbers',30,'pack of 3','sponge',100,'Kitchen scrub pads.'],
+  ['Garbage bags','Garbage Bags',60,'30 pieces','trash',70,'Medium black garbage bags.']
+ ]],
+ ['cat_wedding',[
+  ['Satin ribbon roll','Ribbons',25,'1 roll','ribbon',200,'Shiny satin ribbon for gift packing.',1],
+  ['Gift wrapping paper','Gift Packing',20,'1 sheet','paper',300,'Printed wrapping paper sheet.'],
+  ['Decorative paper pack','Decorative Paper',80,'10 sheets','paper',90,'Assorted decorative papers for crafts and packing.'],
+  ['Paper carry bags','Carry Bags',60,'pack of 10','paperbag',100,'Brown paper carry bags with handles.'],
+  ['Gift box, medium','Gift Packing',45,'1 piece','gift',80,'Sturdy gift box with a lid.'],
+  ['Sweet box','Wedding Packaging',90,'pack of 6','gift',60,'Printed sweet boxes for weddings.'],
+  ['Shagun envelope','Wedding Packaging',50,'pack of 10','paper',150,'Decorated envelopes for shagun.']
+ ]],
+ ['cat_festival',[
+  ['Clay diya','Diyas',60,'pack of 12','diya',200,'Traditional clay diyas for Diwali.',1],
+  ['Rangoli colours','Rangoli',80,'set of 6','flower',90,'Bright rangoli colour powders.'],
+  ['LED string lights','Lights',150,'5 m','lights',45,'Warm-white LED string lights.'],
+  ['Pooja thali set','Pooja Essentials',220,'1 set','thali',30,'Brass-finish pooja thali set.'],
+  ['Incense sticks','Pooja Essentials',30,'1 pack','packet',200,'Fragrant agarbatti sticks.'],
+  ['Kumkum pack','Pooja Essentials',25,'1 pack','packet',150,'Kumkum for pooja.'],
+  ['Camphor','Pooja Essentials',40,'50 g','packet',100,'Pure camphor tablets.'],
+  ['Artificial flower toran','Torans & Decor',120,'1 piece','toran',50,'Door toran with artificial flowers.'],
+  ['Decorative lantern','Torans & Decor',180,'1 piece','lights',35,'Hanging lantern for festival decor.']
+ ]]
+];
+const SEED_PRODUCTS = [];
+SEED_GROUPS.forEach(([cat,list]) => list.forEach(r => SEED_PRODUCTS.push({
+  name:r[0], categoryId:cat, sub:r[1], price:r[2], unit:r[3], art:r[4], stock:r[5], description:r[6], popular:!!r[7],
+  image:'', shopId:SHOP_FOR_CAT[cat], isAvailable:true, demo:true
+})));
+SEED_PRODUCTS.forEach((p,i) => { p.id = 'prod_s_' + String(i+1).padStart(3,'0'); });
+
+/* Safe migrations: key = target version; each receives {meta, collections}. */
+function applyCatalogV2(C){
+  const t = nowISO(), mk = r => Object.assign({createdAt:t,updatedAt:t}, r);
+  C.categories = C.categories || [];
+  CATEGORY_DEFS.forEach(d => {
+    const i = C.categories.findIndex(c => c.id === d.id);
+    if(i >= 0) C.categories[i] = Object.assign({}, C.categories[i], clone(d), {updatedAt:t});
+    else C.categories.push(mk(clone(d)));
+  });
+  const partner = C.categories.find(c => c.id === 'cat_partner');
+  if(partner){ partner.hidden = true; partner.kind = 'service'; }       // Partner Shop returns in Phase 4; data is kept
+  C.shops = C.shops || [];
+  SHOP_DEFS.forEach(s => { if(!C.shops.some(x => x.id === s.id)) C.shops.push(mk(clone(s))); });
+  C.products = C.products || [];
+  C.products.forEach(p => {
+    if(p.isAvailable === undefined) p.isAvailable = p.active !== false;
+    delete p.active;
+    if(typeof p.description !== 'string') p.description = '';
+    if(typeof p.image !== 'string') p.image = '';
+    if(typeof p.unit !== 'string') p.unit = '';
+    if(typeof p.stock !== 'number') p.stock = 50;
+    if(p.shopId === undefined) p.shopId = null;
+  });
+  const ids = new Set(C.products.map(p => p.id));
+  const names = new Set(); C.products.forEach(p => { const n = String(p.name).toLowerCase(); names.add(n); names.add((n + ' ' + String(p.unit||'').toLowerCase()).trim()); });
+  SEED_PRODUCTS.forEach(r => {
+    if(ids.has(r.id) || names.has(r.name.toLowerCase()) || names.has((r.name + ' ' + r.unit).toLowerCase())) return;
+    C.products.push(mk(clone(r)));
+  });
+}
+const MIGRATIONS = { 2: s => { applyCatalogV2(s.collections); return s; } };
 
 /* ---------- utilities ---------- */
 const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const nowISO = () => new Date().toISOString();
@@ -255,7 +466,7 @@ const localDate = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-$
 const localStamp = (d=new Date()) => `${localDate(d)}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
 const genId = p => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`;
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-const money = n => '₹' + Number(n||0).toLocaleString('en-IN');
+const money = n => '₹' + Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const fmtDT = iso => { try { const d=new Date(iso); return isNaN(d)?String(iso||'—'):d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}); } catch(e){ return String(iso||'—'); } };
 const typeOk = (v,t) => t==='array' ? Array.isArray(v) : t==='object' ? isObj(v) : typeof v === t;
 const cap = (arr,n) => arr.length>n ? arr.slice(0,n).concat(`…and ${arr.length-n} more`) : arr;
@@ -293,6 +504,7 @@ const ICONS = {
   nav:'<path d="M3 11l18-8-8 18-2-8z"/>',
   wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3zM3 7l12-3v3"/>',
   chev:'<path d="M6 9l6 6 6-6"/>',
+  back:'<path d="M15 6l-6 6 6 6"/>',
   doc:'<path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/>',
   flask:'<path d="M9 3h6v4l2 3v11H7V10l2-3zM9 7h6"/>',
   heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/>',
@@ -300,10 +512,41 @@ const ICONS = {
   scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20M8.5 8.5L12 12"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'
 };
 const icon = (n,s=22,extra='') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[n]||''}</svg>`;
 const LOGO = `<span class="logo">${icon('pinok',24,'style="color:#fff"')}</span>`;
+
+/* ---------- built-in product illustrations (80x80), used when a product has no image URL ---------- */
+const ART = {
+  pencil:'<g transform="rotate(-45 40 40)"><rect x="32" y="8" width="16" height="50" rx="2" fill="#F2B84B"/><path d="M32 58h16l-8 14z" fill="#F3DDB5"/><path d="M36 66h8l-4 6z" fill="#3D443F"/><rect x="32" y="8" width="16" height="8" rx="2" fill="#E58C8C"/></g>',
+  pen:'<g transform="rotate(-45 40 40)"><rect x="35" y="8" width="10" height="56" rx="3" fill="#3D443F"/><rect x="35" y="8" width="10" height="16" rx="3" fill="#187A41"/><path d="M35 64h10l-5 8z" fill="#3D443F"/></g>',
+  notebook:'<rect x="18" y="10" width="44" height="60" rx="5" fill="#187A41"/><rect x="26" y="10" width="4" height="60" fill="#0F5A2E"/><rect x="34" y="22" width="20" height="14" rx="2" fill="#E4F2E8"/>',
+  register:'<rect x="16" y="10" width="48" height="60" rx="4" fill="#C96A22"/><rect x="16" y="10" width="8" height="60" fill="#7A3508"/><rect x="32" y="24" width="24" height="10" rx="2" fill="#FDEBDD"/>',
+  bag:'<rect x="18" y="22" width="44" height="46" rx="12" fill="#F08A3C"/><rect x="26" y="40" width="28" height="16" rx="4" fill="#C96A22"/><path d="M30 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#C96A22" stroke-width="4"/>',
+  bottle:'<rect x="26" y="28" width="28" height="42" rx="7" fill="#5BAE80"/><rect x="34" y="14" width="12" height="16" rx="3" fill="#0F5A2E"/><rect x="30" y="42" width="20" height="14" rx="3" fill="#E4F2E8"/>',
+  jar:'<rect x="28" y="22" width="24" height="48" rx="6" fill="#F2B84B"/><rect x="33" y="12" width="14" height="12" rx="3" fill="#7A3508"/><rect x="31" y="40" width="18" height="14" rx="2" fill="#FFF3D6"/>',
+  sack:'<path d="M22 28h36l4 40H18z" fill="#E9D8AE"/><path d="M22 28q18-10 36 0" fill="#D9C28B"/><rect x="28" y="42" width="24" height="12" rx="3" fill="#FAF6EE"/>',
+  packet:'<path d="M20 14h40l-4 54H24z" fill="#F08A3C"/><path d="M20 14h40l-1 8H21z" fill="#C96A22"/><circle cx="40" cy="44" r="10" fill="#FDEBDD"/>',
+  box:'<rect x="14" y="26" width="52" height="34" rx="4" fill="#3D443F"/><rect x="14" y="26" width="52" height="10" rx="3" fill="#5A615C"/><rect x="34" y="40" width="12" height="6" rx="2" fill="#E4F2E8"/>',
+  folder:'<path d="M14 24h20l6 6h26v34H14z" fill="#F2B84B"/><rect x="14" y="34" width="52" height="30" rx="3" fill="#F7CD73"/>',
+  eraser:'<rect x="16" y="30" width="48" height="22" rx="5" fill="#E58C8C"/><rect x="16" y="30" width="22" height="22" rx="5" fill="#FAF6EE"/>',
+  broom:'<rect x="38" y="6" width="5" height="40" rx="2" fill="#7A3508"/><path d="M24 46h34l8 24H16z" fill="#E9D8AE"/><path d="M26 56h30M24 64h34" stroke="#C96A22" stroke-width="2"/>',
+  sponge:'<rect x="16" y="28" width="48" height="26" rx="6" fill="#F2B84B"/><rect x="16" y="46" width="48" height="12" rx="5" fill="#187A41"/>',
+  trash:'<path d="M24 24h32l6 40H18z" fill="#3D443F"/><path d="M30 24c0-8 20-8 20 0" fill="none" stroke="#3D443F" stroke-width="4"/>',
+  ribbon:'<circle cx="40" cy="40" r="14" fill="none" stroke="#C62828" stroke-width="7"/><circle cx="40" cy="40" r="4" fill="#C62828"/>',
+  gift:'<rect x="16" y="34" width="48" height="32" rx="4" fill="#C62828"/><rect x="36" y="34" width="8" height="32" fill="#F2B84B"/><rect x="14" y="26" width="52" height="10" rx="3" fill="#D9534F"/><path d="M40 26c-10-14-20 0-8 0M40 26c10-14 20 0 8 0" fill="none" stroke="#F2B84B" stroke-width="3"/>',
+  paper:'<rect x="18" y="14" width="44" height="54" rx="3" fill="#FDEBDD" stroke="#F08A3C" stroke-width="2"/><path d="M26 28h28M26 38h28M26 48h18" stroke="#F08A3C" stroke-width="3"/>',
+  paperbag:'<path d="M20 28h40l4 40H16z" fill="#E9D8AE"/><path d="M30 28v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#C96A22" stroke-width="3"/><path d="M28 44h24" stroke="#C96A22" stroke-width="3"/>',
+  diya:'<path d="M16 46h48a24 18 0 0 1-48 0z" fill="#C96A22"/><path d="M40 20c6 8 6 14 0 18c-6-4-6-10 0-18z" fill="#F08A3C"/>',
+  lights:'<path d="M8 22q16 22 32 0t32 0" fill="none" stroke="#3D443F" stroke-width="2"/><circle cx="18" cy="38" r="5" fill="#F2B84B"/><circle cx="40" cy="42" r="5" fill="#E58C8C"/><circle cx="62" cy="38" r="5" fill="#5BAE80"/>',
+  flower:'<g fill="#E58C8C"><circle cx="40" cy="22" r="9"/><circle cx="58" cy="40" r="9"/><circle cx="40" cy="58" r="9"/><circle cx="22" cy="40" r="9"/></g><circle cx="40" cy="40" r="7" fill="#F2B84B"/>',
+  toran:'<path d="M8 18h64" stroke="#7A3508" stroke-width="3"/><g fill="#187A41"><path d="M14 18l6 26 6-26z"/><path d="M34 18l6 26 6-26z"/><path d="M54 18l6 26 6-26z"/></g><g fill="#F08A3C"><circle cx="20" cy="48" r="4"/><circle cx="40" cy="48" r="4"/><circle cx="60" cy="48" r="4"/></g>',
+  thali:'<ellipse cx="40" cy="46" rx="28" ry="10" fill="#F2B84B"/><ellipse cx="40" cy="42" rx="22" ry="7" fill="#F7CD73"/><circle cx="40" cy="38" r="4" fill="#C62828"/>'
+};
+const CAT_ART = {cat_general:'sack',cat_stationery:'notebook',cat_cleaning:'bottle',cat_wedding:'gift',cat_festival:'diya'};
+const artByKey = (key, catId) => `<svg viewBox="0 0 80 80" aria-hidden="true">${ART[key] || ART[CAT_ART[catId]] || ART.box}</svg>`;
 
 /* =====================================================================
    VALIDATION (shared by DB writes and by backup import)
@@ -318,6 +561,10 @@ function validateRecord(coll, rec, idx){
     const opt = t.endsWith('?'), base = opt ? t.slice(0,-1) : t, v = rec[f];
     if(v === undefined || v === null){ if(!opt) errs.push(`${where}.${f} is required`); continue; }
     if(!typeOk(v, base)) errs.push(`${where}.${f} should be a ${base}`);
+  }
+  if(coll === 'products'){
+    if(typeof rec.price === 'number' && (!isFinite(rec.price) || rec.price < 0)) errs.push(`${where}.price must be 0 or more`);
+    if(typeof rec.stock === 'number' && (!isFinite(rec.stock) || rec.stock < 0)) errs.push(`${where}.stock must be 0 or more`);
   }
   return errs;
 }
@@ -344,7 +591,7 @@ function validateBackup(obj){
   if(obj.app !== APP_ID) errors.push('This is not a Pathri Delivery backup (app id does not match).');
   if(!Number.isInteger(obj.dbVersion) || obj.dbVersion < 1) errors.push('The backup has no valid database version.');
   else if(obj.dbVersion > DB_VERSION) errors.push(`Backup database version ${obj.dbVersion} is newer than this app (version ${DB_VERSION}).`);
-  else if(obj.dbVersion < DB_VERSION) warnings.push(`Backup is version ${obj.dbVersion}; it will be upgraded to version ${DB_VERSION}.`);
+  else if(obj.dbVersion < DB_VERSION) warnings.push(`Backup is version ${obj.dbVersion}; it will be upgraded to version ${DB_VERSION} (the demo catalog is added if missing).`);
   let counts = {};
   if(!isObj(obj.collections)) errors.push('The backup has no "collections" section.');
   else {
@@ -387,24 +634,18 @@ const DB = (() => {
   function stamp(r){ const t = nowISO(); if(!r.createdAt) r.createdAt = t; if(!r.updatedAt) r.updatedAt = t; return r; }
   function seedStore(){
     const t = nowISO();
-    const cat = (id,name,icon,tone,order) => ({id,name,icon,tone,order,createdAt:t,updatedAt:t});
-    return {
+    const store = {
       meta:{ app:APP_ID, dbVersion:DB_VERSION, createdAt:t, updatedAt:t },
       collections:{
-        products:[],
-        categories:[
-          cat('cat_general','General Store','bag','g',1), cat('cat_stationery','Stationery','doc','o',2),
-          cat('cat_cleaning','Cleaning','flask','g',3), cat('cat_wedding','Wedding','heart','o',4),
-          cat('cat_festival','Festival','sparkle','o',5), cat('cat_tailoring','Home Tailoring','scissors','g',6),
-          cat('cat_partner','Partner Shop','store','g',7)
-        ],
-        shops:[], orders:[],
+        products:[], categories:[], shops:[], orders:[],
         users:[{id:DEMO_USER,name:'Demo Customer',role:'customer',phone:'',address:'',createdAt:t,updatedAt:t}],
         riders:[{id:DEMO_RIDER,name:'Demo Rider',phone:'',vehicle:'EV scooter',online:true,createdAt:t,updatedAt:t}],
         transactions:[], tracking:[],
         settings:[{id:SETTINGS_ID,storeName:'Pathri Delivery',city:'Pathri',state:'Maharashtra',pin:'431506',expressMinutes:'30–45',supportPhone:'',createdAt:t,updatedAt:t}]
       }
     };
+    applyCatalogV2(store.collections);
+    return store;
   }
   function structuralProblem(s){
     if(!isObj(s)) return 'Saved data is not an object.';
@@ -432,6 +673,7 @@ const DB = (() => {
   function migrate(){
     let v = store.meta.dbVersion;
     if(v >= DB_VERSION) return;
+    ensureCollections();
     try{ adapter.write(`${KEYS.db}.premigrate.v${v}`, JSON.stringify(store)); }catch(e){}
     info.migratedFrom = v;
     while(v < DB_VERSION){ const fn = MIGRATIONS[v+1]; if(fn) store = fn(store) || store; v++; store.meta.dbVersion = v; }
@@ -498,6 +740,10 @@ const DB = (() => {
     },
     counts(){ const o = {}; COLLECTIONS.forEach(c => o[c] = store.collections[c].length); return o; },
     meta(){ return clone(store.meta); },
+    /* Small key/value helpers on the same adapter (used by the cart; NOT part of backups). */
+    kvGet(key){ try{ return adapter.read(key); }catch(e){ return null; } },
+    kvSet(key, val){ try{ adapter.write(key, val); return true; }catch(e){ return false; } },
+    kvRemove(key){ try{ adapter.remove(key); }catch(e){} },
     exportAll(){
       return { app:APP_ID, backupFormat:BACKUP_FORMAT, appVersion:APP_VERSION, dbVersion:store.meta.dbVersion, exportedAt:nowISO(),
         meta:clone(store.meta), counts:api.counts(), collections:clone(store.collections) };
@@ -513,6 +759,118 @@ const DB = (() => {
       store = incoming; persistOn = true; info.status = 'ok'; info.message = '';
       if(!persist()) throw new Error('Restored in memory but could not be saved to browser storage.');
       return v;
+    }
+  };
+  return api;
+})();
+
+/* =====================================================================
+   CATALOG SERVICE — search / filter / sort (pure reads from DB)
+   ===================================================================== */
+const norm = s => String(s||'').toLowerCase();
+const tokensOf = q => norm(q).split(/\s+/).filter(Boolean);
+const catList = () => DB.get('categories', c => !c.hidden).sort((a,b)=>(a.order||0)-(b.order||0));
+const catMap = () => Object.fromEntries(DB.get('categories').map(c => [c.id,c]));
+const shopMap = () => Object.fromEntries(DB.get('shops').map(s => [s.id,s]));
+const isSellable = p => !!p && p.isAvailable !== false && (typeof p.stock !== 'number' || p.stock > 0);
+
+function searchScore(p, tokens, cm){
+  const name = norm(p.name), cat = norm((cm[p.categoryId]||{}).name), sub = norm(p.sub), desc = norm(p.description);
+  let total = 0;
+  for(const t of tokens){
+    let s = 0;
+    if(name.startsWith(t)) s = 5;
+    else if(name.split(/[\s,()\-]+/).some(w => w.startsWith(t))) s = 4;
+    else if(name.includes(t)) s = 3;
+    else if(sub.includes(t) || cat.includes(t)) s = 2;
+    else if(desc.includes(t)) s = 1;
+    if(!s) return 0;
+    total += s;
+  }
+  return total;
+}
+const Catalog = {
+  /* opts: {q, cat, sub, avail, sort:'rel'|'plh'|'phl'|'name'} */
+  list(opts={}){
+    const cm = catMap(), tokens = tokensOf(opts.q);
+    let rows = DB.get('products').filter(p => { const c = cm[p.categoryId]; return !(c && c.hidden); });
+    if(opts.cat) rows = rows.filter(p => p.categoryId === opts.cat);
+    if(opts.sub) rows = rows.filter(p => p.sub === opts.sub);
+    if(opts.avail) rows = rows.filter(isSellable);
+    let scored = rows.map(p => ({p, s: tokens.length ? searchScore(p, tokens, cm) : 1})).filter(x => x.s > 0);
+    const byName = (a,b) => String(a.p.name).localeCompare(String(b.p.name));
+    const sort = opts.sort || 'rel';
+    if(sort === 'plh') scored.sort((a,b) => (a.p.price||0)-(b.p.price||0) || byName(a,b));
+    else if(sort === 'phl') scored.sort((a,b) => (b.p.price||0)-(a.p.price||0) || byName(a,b));
+    else if(sort === 'name') scored.sort(byName);
+    else if(tokens.length) scored.sort((a,b) => b.s-a.s || byName(a,b));
+    else scored.sort((a,b) => ((cm[a.p.categoryId]||{}).order||99)-((cm[b.p.categoryId]||{}).order||99) || String(a.p.sub||'').localeCompare(String(b.p.sub||'')) || byName(a,b));
+    return scored.map(x => x.p);
+  },
+  suggest(q, n=6){ return tokensOf(q).length ? Catalog.list({q, sort:'rel'}).slice(0,n) : []; },
+  popular(n=8){
+    const all = Catalog.list({});
+    const pop = all.filter(p => p.popular && isSellable(p));
+    return (pop.length ? pop : all.filter(isSellable)).slice(0,n);
+  }
+};
+
+/* =====================================================================
+   CART SERVICE — persistent in LocalStorage (key pathri.cart), validated against DB
+   Stores only {id, qty}. Prices/names are always read live from products.
+   ===================================================================== */
+const Cart = (() => {
+  let items = [];
+  const limitOf = p => Math.min(MAX_QTY, typeof p.stock === 'number' ? Math.max(0, Math.floor(p.stock)) : MAX_QTY);
+  function save(){ DB.kvSet(KEYS.cart, JSON.stringify({v:1, items, updatedAt:nowISO()})); }
+  function load(){
+    items = [];
+    try{
+      const o = JSON.parse(DB.kvGet(KEYS.cart) || 'null');
+      if(o && Array.isArray(o.items)){
+        const seen = new Set();
+        o.items.forEach(i => { if(i && typeof i.id === 'string' && Number.isInteger(i.qty) && i.qty > 0 && !seen.has(i.id)){ seen.add(i.id); items.push({id:i.id, qty:Math.min(i.qty, MAX_QTY)}); } });
+      }
+    }catch(e){ items = []; }
+  }
+  const api = {
+    load, MAX_QTY,
+    qty(id){ const i = items.find(x => x.id === id); return i ? i.qty : 0; },
+    count(){ return items.reduce((s,i) => s + i.qty, 0); },
+    sellable: isSellable,
+    limit(p){ return limitOf(p); },
+    setQty(id, q){
+      q = Math.floor(Number(q));
+      if(!Number.isFinite(q)) return {ok:false, reason:'invalid'};
+      const p = DB.getById('products', id);
+      if(!p){ api.remove(id); return {ok:false, reason:'missing'}; }
+      if(q <= 0){ api.remove(id); return {ok:true, qty:0}; }
+      if(!isSellable(p)){ api.remove(id); return {ok:false, reason:'unavailable'}; }
+      const lim = limitOf(p); let capped = false;
+      if(q > lim){ q = lim; capped = true; }
+      const i = items.find(x => x.id === id);
+      if(i) i.qty = q; else items.push({id, qty:q});
+      save(); return {ok:true, qty:q, capped};
+    },
+    add(id, n=1){ return api.setQty(id, api.qty(id) + Math.floor(Number(n)||1)); },
+    inc(id){ return api.setQty(id, api.qty(id) + 1); },
+    dec(id){ return api.setQty(id, api.qty(id) - 1); },
+    remove(id){ const n = items.length; items = items.filter(x => x.id !== id); if(items.length !== n) save(); },
+    clear(){ items = []; save(); },
+    lines(){ return items.map(i => ({p:DB.getById('products', i.id), qty:i.qty})).filter(l => l.p).map(l => Object.assign(l, {total:(Number(l.p.price)||0) * l.qty})); },
+    subtotal(){ return api.lines().reduce((s,l) => s + l.total, 0); },
+    /* Drops products that no longer exist / are unavailable and caps quantities to stock. */
+    reconcile(){
+      const removed = [], adjusted = []; let changed = false;
+      items = items.filter(i => {
+        const p = DB.getById('products', i.id);
+        if(!isSellable(p)){ removed.push(p ? p.name : 'Unknown item'); changed = true; return false; }
+        const lim = limitOf(p);
+        if(i.qty > lim){ i.qty = lim; adjusted.push(p.name); changed = true; }
+        return true;
+      });
+      if(changed) save();
+      return {removed, adjusted};
     }
   };
   return api;
@@ -594,39 +952,52 @@ const Modal = (() => {
 })();
 
 /* =====================================================================
-   APP STATE, ROLES & ROUTING
+   APP STATE, ROLES & ROUTING   (#/role/view/param)
    ===================================================================== */
 const ROLES = {
-  customer:{ label:'Customer', nav:[
+  customer:{ label:'Customer', hidden:['product','search'], alias:{product:'catalog',search:'catalog'}, nav:[
     {id:'home',label:'Home',icon:'home'},{id:'catalog',label:'Catalog',icon:'grid'},{id:'cart',label:'Cart',icon:'bag'},
     {id:'orders',label:'Orders',icon:'receipt'},{id:'profile',label:'Profile',icon:'user'}]},
-  rider:{ label:'Rider', nav:[
+  rider:{ label:'Rider', hidden:[], alias:{}, nav:[
     {id:'dashboard',label:'Dashboard',icon:'chart'},{id:'active',label:'Active Orders',icon:'box'},
     {id:'navigation',label:'Navigation',icon:'nav'},{id:'earnings',label:'Earnings',icon:'wallet'}]},
-  admin:{ label:'Admin', nav:[
+  admin:{ label:'Admin', hidden:[], alias:{}, nav:[
     {id:'dashboard',label:'Dashboard',icon:'chart'},{id:'orders',label:'Orders',icon:'receipt'},{id:'products',label:'Products',icon:'box'},
     {id:'shops',label:'Shops',icon:'store'},{id:'settings',label:'Settings',icon:'sliders'},{id:'backup',label:'Backup',icon:'db'}]}
 };
-const UI = { role:'customer', view:'home', last:{}, lastExport:null, catFilter:'', inspect:'products' };
+const UI = { role:'customer', view:'home', param:'', last:{}, lastExport:null, inspect:'products',
+  sort:'rel', avail:false, sub:'', catParam:null, q:'', sCat:'', dq:1, dqFor:null, navDepth:0, adm:{q:'',cat:'',low:false} };
 function loadUI(){
-  try{ const s = JSON.parse(localStorage.getItem(KEYS.ui)||'null'); if(isObj(s)){ if(ROLES[s.role]) UI.role = s.role; if(isObj(s.last)) UI.last = s.last; if(typeof s.lastExport==='string') UI.lastExport = s.lastExport; } }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem(KEYS.ui)||'null');
+    if(isObj(s)){ if(ROLES[s.role]) UI.role = s.role; if(isObj(s.last)) UI.last = s.last; if(typeof s.lastExport==='string') UI.lastExport = s.lastExport;
+      if(['rel','plh','phl','name'].includes(s.sort)) UI.sort = s.sort; if(typeof s.avail==='boolean') UI.avail = s.avail; } }catch(e){}
 }
-function saveUI(){ try{ localStorage.setItem(KEYS.ui, JSON.stringify({role:UI.role,last:UI.last,lastExport:UI.lastExport})); }catch(e){} }
+function saveUI(){ try{ localStorage.setItem(KEYS.ui, JSON.stringify({role:UI.role,last:UI.last,lastExport:UI.lastExport,sort:UI.sort,avail:UI.avail})); }catch(e){} }
+const navActive = () => (ROLES[UI.role].alias[UI.view] || UI.view);
+const hashFor = (role, view, param) => `#/${role}/${view}` + (param ? '/' + encodeURIComponent(param) : '');
 
 function applyHash(){
-  const m = /^#\/(customer|rider|admin)\/([\w-]+)/.exec(location.hash);
-  let role = m ? m[1] : UI.role, view = m ? m[2] : (UI.last[UI.role] || ROLES[UI.role].nav[0].id);
-  if(!ROLES[role].nav.some(n => n.id === view)) view = ROLES[role].nav[0].id;
-  UI.role = role; UI.view = view; UI.last[role] = view; saveUI();
+  const m = /^#\/(customer|rider|admin)\/([\w-]+)(?:\/(.*))?$/.exec(location.hash);
+  let role = m ? m[1] : UI.role, view = m ? m[2] : (UI.last[UI.role] || ROLES[UI.role].nav[0].id), param = '';
+  if(m && m[3] !== undefined){ try{ param = decodeURIComponent(m[3]); }catch(e){ param = ''; } }
+  const R = ROLES[role];
+  if(!R.nav.some(n => n.id === view) && !R.hidden.includes(view)){ view = R.nav[0].id; param = ''; }
+  UI.role = role; UI.view = view; UI.param = param;
+  UI.last[role] = R.alias[view] || view;
+  if(view === 'search') UI.q = param;
+  if(view === 'catalog' && param !== UI.catParam){ UI.sub = ''; UI.catParam = param; }
+  if(view === 'product' && UI.dqFor !== param){ UI.dq = 1; UI.dqFor = param; }
+  UI.navDepth++; saveUI();
   render(); window.scrollTo(0,0);
 }
-function navigate(role, view){
-  const h = `#/${role}/${view}`;
+function navigate(role, view, param){
+  const h = hashFor(role, view, param);
   if(location.hash === h) applyHash(); else location.hash = h;
 }
 function setRole(role){
   if(!ROLES[role] || role === UI.role) return;
-  navigate(role, UI.last[role] && ROLES[role].nav.some(n=>n.id===UI.last[role]) ? UI.last[role] : ROLES[role].nav[0].id);
+  const last = UI.last[role];
+  navigate(role, last && ROLES[role].nav.some(n=>n.id===last) ? last : ROLES[role].nav[0].id);
   Toast.show(`Switched to ${ROLES[role].label} (development role switch)`, 'info', 2600);
 }
 
@@ -644,6 +1015,72 @@ function tableHtml(heads, rowsHtml, emptyHtml){
 }
 const delBtn = (coll,id,name) => `<button type="button" class="btn ghost sm" data-action="delRecord" data-coll="${esc(coll)}" data-id="${esc(id)}" data-name="${esc(name)}" aria-label="Delete ${esc(name)}">${icon('trash',16)}Delete</button>`;
 
+/* ---------- product visuals & cards ---------- */
+const tintOf = (p, cm) => { const c = cm[p.categoryId]; return c && c.tone === 'o' ? 'to' : c && c.tone === 'c' ? 'tc' : 'tg'; };
+const hasImg = p => typeof p.image === 'string' && /^https?:\/\/\S+$/i.test(p.image);
+const visual = p => hasImg(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-fallback="1">` : artByKey(p.art, p.categoryId);
+const artAttrs = p => `data-art="${esc(p.art||'')}" data-cat="${esc(p.categoryId||'')}"`;
+const thumb = (p, cm) => `<span class="th ${tintOf(p,cm)}" ${artAttrs(p)}>${visual(p)}</span>`;
+const sellLabel = p => p.isAvailable === false ? 'Unavailable' : 'Out of stock';
+function stockBadge(p){
+  if(!isSellable(p)) return `<span class="badge out">${sellLabel(p)}</span>`;
+  if(typeof p.stock === 'number' && p.stock <= LOW_STOCK) return `<span class="badge low">Only ${p.stock} left</span>`;
+  return '';
+}
+function ctl(p){
+  if(!isSellable(p)) return `<span class="oos">${sellLabel(p)}</span>`;
+  const q = Cart.qty(p.id), id = esc(p.id), nm = esc(p.name);
+  if(!q) return `<button type="button" class="add" data-action="cartAdd" data-id="${id}" aria-label="Add ${nm} to cart">ADD</button>`;
+  return `<div class="step" role="group" aria-label="Quantity of ${nm}"><button type="button" data-action="cartDec" data-id="${id}" aria-label="Decrease quantity of ${nm}">−</button><span>${q}</span><button type="button" data-action="cartInc" data-id="${id}" aria-label="Increase quantity of ${nm}">+</button></div>`;
+}
+function highlight(name, tokens){
+  let out = esc(name);
+  tokens.forEach(t => { if(t.length) out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>'); });
+  return out;
+}
+function prodCard(p, cm){
+  const off = !isSellable(p);
+  return `<article class="prod ${off?'off':''}" data-pid="${esc(p.id)}"><a class="lnk" href="${hashFor('customer','product',p.id)}" aria-label="${esc(p.name)}, ${money(p.price)}">
+    <div class="pimg ${tintOf(p,cm)}" ${artAttrs(p)}>${stockBadge(p)}${visual(p)}</div>
+    <div class="pn">${esc(p.name)}</div><div class="pu">${esc(p.unit||'')}</div></a>
+    <div class="pr"><b>${money(p.price)}</b><div class="ctl" data-ctl="${esc(p.id)}">${ctl(p)}</div></div></article>`;
+}
+const prodGrid = (list, cm) => `<div class="prods">${list.map(p => prodCard(p, cm)).join('')}</div>`;
+
+/* ---------- search bar & chips ---------- */
+const searchBar = (value='') => `<div class="sbar"><div class="sfield"><span class="si">${icon('search',20)}</span>
+  <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search rice, pen, detergent, ribbon…" aria-label="Search products" aria-controls="sugg" value="${esc(value)}">
+  <button type="button" class="sx" data-action="clearQ" aria-label="Clear search" ${value?'':'hidden'}>${icon('x',16)}</button>
+  <div class="sugg" id="sugg" role="listbox" aria-label="Search suggestions"></div></div></div>`;
+function chipsRow(active, view='catalog'){
+  const items = catList().map(c => `<a class="cchip" href="${hashFor('customer','catalog',c.id)}" ${active===c.id?'aria-current="true"':''}>${esc(c.short||c.name)}${c.comingSoon?' · Soon':''}</a>`).join('');
+  return `<nav class="crow" aria-label="Categories"><a class="cchip" href="${hashFor('customer','catalog')}" ${!active?'aria-current="true"':''}>All</a>${items}</nav>`;
+}
+function suggestionsHtml(q){
+  const list = Catalog.suggest(q, 6), toks = tokensOf(q), cm = catMap();
+  if(!toks.length) return '';
+  if(!list.length) return `<div class="srow" style="min-height:48px;color:var(--muted)">No matches for “${esc(q)}”</div>`;
+  return list.map(p => `<a class="srow" role="option" href="${hashFor('customer','product',p.id)}">${thumb(p,cm)}<div style="flex:1;min-width:0"><div class="nm">${highlight(p.name,toks)}</div><div class="xs muted">${esc((cm[p.categoryId]||{}).name||'')}</div></div><b>${money(p.price)}</b></a>`).join('')
+    + `<a class="srow all" href="${hashFor('customer','search',q.trim())}">See all results for “${esc(q.trim())}” →</a>`;
+}
+function shopLayout(inner){
+  return `<div class="page"><div class="shop-grid"><div class="shop-main">${inner}</div><aside class="minicart" id="minicart" aria-label="Cart summary">${miniCartInner()}</aside></div></div>`;
+}
+function miniCartInner(){
+  const lines = Cart.lines();
+  if(!lines.length) return `<div class="mc-h"><h2 style="font-size:18px">Your cart</h2></div><p class="small muted" style="margin-top:8px">Nothing here yet. Tap ADD on any product.</p>`;
+  return `<div class="mc-h"><h2 style="font-size:18px">Your cart</h2>${chip(Cart.count()+' items','g')}</div>
+    <div style="margin-top:8px">${lines.map(l => `<div class="mc-i"><span style="flex:1">${esc(l.p.name)} × ${l.qty}</span><b>${money(l.total)}</b></div>`).join('')}</div>
+    <div class="row between" style="margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)"><b>Subtotal</b><b>${money(Cart.subtotal())}</b></div>
+    <a class="btn primary block" style="margin-top:14px" href="${hashFor('customer','cart')}">View cart</a>`;
+}
+function controlsBar(count){
+  return `<div class="controls"><label class="sr" for="sortSel">Sort products</label>
+    <select id="sortSel" data-change="sort"><option value="rel" ${UI.sort==='rel'?'selected':''}>Sort: Featured</option><option value="plh" ${UI.sort==='plh'?'selected':''}>Price: low to high</option><option value="phl" ${UI.sort==='phl'?'selected':''}>Price: high to low</option><option value="name" ${UI.sort==='name'?'selected':''}>Name: A to Z</option></select>
+    <button type="button" class="swbtn" role="switch" aria-checked="${UI.avail}" data-action="toggleAvail2">${UI.avail?'✓ ':''}Available only</button>
+    <span class="xs muted" id="pcount" style="margin-left:auto">${count} item${count===1?'':'s'}</span></div>`;
+}
+
 /* =====================================================================
    VIEWS
    ===================================================================== */
@@ -651,42 +1088,90 @@ const V = { customer:{}, rider:{}, admin:{} };
 
 /* ----- Customer ----- */
 V.customer.home = () => {
-  const s = settings();
-  const cats = DB.get('categories').sort((a,b)=>(a.order||0)-(b.order||0));
-  const prods = DB.get('products', p => p.active !== false).slice(0,10);
-  return `<div class="page">
+  const s = settings(), cm = catMap(), pop = Catalog.popular(8), tail = DB.getById('categories','cat_tailoring');
+  return shopLayout(`
+    ${searchBar()}
+    ${chipsRow('')}
     <div class="express"><span class="ico">${icon('bolt',22)}</span><div><h3>Express delivery in ${esc(s.city)}</h3><p>Daily needs · ${esc(s.expressMinutes)} min</p></div></div>
-    <button type="button" class="search" data-action="soon" data-msg="Search arrives in Phase 2">${icon('search',20)}Search atta, notebooks, pooja items…</button>
-    <section><div class="sec-h"><h2>Shop by need</h2><button type="button" class="btn sm ghost" data-action="goView" data-role="customer" data-view="catalog">See all</button></div>
-      <div class="cats" style="margin-top:12px">${cats.map(c => `<button type="button" class="cat" data-action="catTile" data-id="${esc(c.id)}"><div class="tile ${esc(c.tone||'g')}">${icon(c.icon||'bag',28)}</div>${esc(c.name)}</button>`).join('') || ''}</div>
-      ${cats.length?'':empty('grid','No categories','Categories will appear here.')}
-    </section>
-    <section><div class="sec-h"><h2>Popular today</h2>${prods.some(p=>p.demo)?'<span class="xs muted">Sample prices</span>':''}</div>
-      <div style="margin-top:12px">${prods.length ? `<div class="prods">${prods.map(prodCard).join('')}</div>` : empty('box','No products yet','The full catalog arrives in Phase 2. Admins can load sample products from Admin → Settings.')}</div>
-    </section>
-    <div class="notice o">Demo mode: everything is stored in this browser only. Checkout and payments arrive in later phases.</div>
-  </div>`;
+    ${tail && !tail.hidden ? `<a class="tailor" href="${hashFor('customer','catalog','cat_tailoring')}"><span class="ico">${icon('scissors',24)}</span><div><h3>Home Tailoring</h3><p>Cloth pickup and stitching. Details soon.</p></div>${chip('Soon')}</a>` : ''}
+    <section><div class="sec-h"><h2>Popular today</h2><span class="xs muted">Demo prices and shops</span></div>
+      <div style="margin-top:12px">${pop.length ? prodGrid(pop, cm) : empty('box','No products yet','Admins can load the demo catalog from Admin → Products.')}</div></section>
+    <div class="notice o">Demo mode: everything is stored in this browser only. Checkout and payments arrive in later phases.</div>`);
 };
-function prodCard(p){
-  return `<div class="prod"><div class="ph" aria-hidden="true">${esc((p.name||'?').charAt(0).toUpperCase())}</div><div class="nm">${esc(p.name)}</div>
-    <div class="pr"><b>${money(p.price)}</b><button type="button" class="add" data-action="soon" data-msg="Cart arrives in Phase 2" aria-label="Add ${esc(p.name)} to cart">ADD</button></div></div>`;
+V.customer.catalog = (param) => {
+  const cm = catMap(), cat = param ? cm[param] : null;
+  if(param && (!cat || cat.hidden)) return `<div class="page">${pageHead('Catalog')}${empty('grid','Category not found','Choose a category from the list.',`<a class="btn primary" href="${hashFor('customer','catalog')}">All products</a>`)}</div>`;
+  if(cat && cat.kind === 'service') return shopLayout(`${searchBar()}${chipsRow(param)}
+    <div class="card"><div class="row"><span class="ico o">${icon(cat.icon||'scissors',24)}</span><div><h1 style="font-size:24px">${esc(cat.name)}</h1><p class="muted small">${esc(cat.description||'')}</p></div></div>
+    <div class="notice o" style="margin-top:14px">Home Tailoring is coming in Phase 3: cloth photo matching, handwritten parchhi and pickup booking. Nothing to order here yet.</div>
+    <a class="btn primary" style="margin-top:14px" href="${hashFor('customer','catalog')}">Browse products</a></div>`);
+  const subs = cat && cat.subs && cat.subs.length ? `<nav class="crow" aria-label="Subcategories"><button type="button" class="cchip" data-action="setSub" data-sub="" ${!UI.sub?'aria-current="true"':''}>All ${esc(cat.short||cat.name)}</button>${cat.subs.map(s => `<button type="button" class="cchip" data-action="setSub" data-sub="${esc(s)}" ${UI.sub===s?'aria-current="true"':''}>${esc(s)}</button>`).join('')}</nav>` : '';
+  const list = Catalog.list({cat:param, sub:UI.sub, avail:UI.avail, sort:UI.sort});
+  return shopLayout(`${searchBar()}${chipsRow(param)}
+    <div><h1>${esc(cat ? cat.name : 'All products')}</h1><p class="muted small" style="margin-top:4px">${esc(cat ? cat.description||'' : 'Browse everything we deliver in Pathri')} · demo prices and shops</p></div>
+    ${subs}${controlsBar(list.length)}
+    ${list.length ? prodGrid(list, cm) : empty('box', UI.avail ? 'Nothing available here right now' : 'No products here yet', UI.avail ? 'Try turning off “Available only”.' : 'Check back soon.', UI.avail ? `<button type="button" class="btn outline" data-action="toggleAvail2">Show all items</button>` : '')}`);
+};
+function searchResultsHtml(){
+  const cm = catMap(), q = UI.q.trim();
+  if(!q) return `<div class="card flat" style="text-align:center;color:var(--muted)">Type to search products, categories and descriptions.</div>`;
+  const list = Catalog.list({q, cat:UI.sCat, avail:UI.avail, sort:UI.sort});
+  const head = `<div class="row between wrap"><h2 style="font-size:18px">Results for “${esc(q)}”</h2><span class="xs muted">${list.length} item${list.length===1?'':'s'}</span></div>`;
+  if(!list.length) return head + `<div class="card empty big"><div class="ring" style="background:var(--orange-t);color:#A84A0F">${icon('search',48)}</div><b>No results for “${esc(q)}”</b><p>Check the spelling, try a shorter word, or browse a category.</p>
+    <button type="button" class="btn primary" data-action="clearQ">Clear search</button></div>
+    <div><div class="xs muted" style="font-weight:700;letter-spacing:.06em;margin-bottom:8px">BROWSE INSTEAD</div>${chipsRow('')}</div>`;
+  return head + prodGrid(list, cm);
 }
-V.customer.catalog = () => {
-  const cats = DB.get('categories').sort((a,b)=>(a.order||0)-(b.order||0));
-  const prods = DB.get('products', p => p.active !== false && (!UI.catFilter || p.categoryId === UI.catFilter));
-  return `<div class="page">${pageHead('Catalog','Browse by category')}
-    <div class="cats">${cats.map(c => `<button type="button" class="cat" data-action="filterCat" data-id="${esc(c.id)}" aria-pressed="${UI.catFilter===c.id}"><div class="tile ${esc(c.tone||'g')}">${icon(c.icon||'bag',28)}</div>${esc(c.name)}</button>`).join('')}</div>
-    ${UI.catFilter?`<div><button type="button" class="btn sm ghost" data-action="filterCat" data-id="">Show all categories</button></div>`:''}
-    ${prods.length ? `<div class="prods">${prods.map(prodCard).join('')}</div>` : empty('box','No products here yet','Full catalog, search and cart come in Phase 2.')}
-  </div>`;
+V.customer.search = () => {
+  const cats = catList().filter(c => c.kind !== 'service');
+  return shopLayout(`${searchBar(UI.q)}
+    <nav class="crow" aria-label="Filter by category"><button type="button" class="cchip" data-action="sCat" data-id="" ${!UI.sCat?'aria-current="true"':''}>All categories</button>${cats.map(c => `<button type="button" class="cchip" data-action="sCat" data-id="${esc(c.id)}" ${UI.sCat===c.id?'aria-current="true"':''}>${esc(c.short||c.name)}</button>`).join('')}</nav>
+    <div class="controls"><label class="sr" for="sortSel">Sort products</label>
+      <select id="sortSel" data-change="sort"><option value="rel" ${UI.sort==='rel'?'selected':''}>Sort: Best match</option><option value="plh" ${UI.sort==='plh'?'selected':''}>Price: low to high</option><option value="phl" ${UI.sort==='phl'?'selected':''}>Price: high to low</option><option value="name" ${UI.sort==='name'?'selected':''}>Name: A to Z</option></select>
+      <button type="button" class="swbtn" role="switch" aria-checked="${UI.avail}" data-action="toggleAvail2">${UI.avail?'✓ ':''}Available only</button></div>
+    <div id="results" style="display:flex;flex-direction:column;gap:14px">${searchResultsHtml()}</div>`);
 };
-V.customer.cart = () => `<div class="page">${pageHead('Your cart')}
-  ${empty('bag','Your cart is empty','Add items from the catalog. Cart and checkout are built in Phases 2 and 5.',`<button type="button" class="btn primary" data-action="goView" data-role="customer" data-view="catalog">Start shopping</button>`)}</div>`;
+V.customer.product = (id) => {
+  const p = DB.getById('products', id), cm = catMap(), sm = shopMap();
+  if(!p) return `<div class="page">${empty('box','Product not found','This product may have been removed.',`<a class="btn primary" href="${hashFor('customer','catalog')}">Browse catalog</a>`)}</div>`;
+  const c = cm[p.categoryId], sh = sm[p.shopId], sell = isSellable(p), lim = Cart.limit(p), inCart = Cart.qty(p.id);
+  const dq = Math.max(1, Math.min(UI.dq, Math.max(1, lim)));
+  const avail = !sell ? `<b style="color:var(--red-d)">${sellLabel(p)}</b>` : (typeof p.stock === 'number' && p.stock <= LOW_STOCK ? `<b style="color:var(--orange-d)">Only ${p.stock} left</b>` : `<b style="color:var(--green-d)">In stock${typeof p.stock==='number'?' · '+p.stock+' available':''}</b>`);
+  return `<div class="page"><div class="row"><button type="button" class="back" data-action="back" aria-label="Back">${icon('back',22)}</button><span class="xs muted">${c?esc(c.name):''}</span></div>
+    <div class="detail"><div class="dimg ${tintOf(p,cm)}" ${artAttrs(p)}>${p.demo?`<span class="chip n" style="position:absolute;top:14px;right:14px;background:rgba(31,36,33,.75);color:#fff">DEMO ITEM</span>`:''}${visual(p)}</div>
+    <div><div class="row wrap">${c?chip(c.name,'g'):''}${p.sub?chip(p.sub,'n'):''}</div>
+      <h1 style="margin-top:10px">${esc(p.name)}</h1>
+      <div class="row" style="align-items:baseline;gap:8px;margin-top:6px"><b style="font-size:28px">${money(p.price)}</b><span class="muted">${p.unit?'per '+esc(p.unit):''}</span></div>
+      <p style="margin-top:10px;color:var(--ink2)">${esc(p.description||'No description yet.')}</p>
+      <div style="margin-top:12px">${kvTable([['Sold by', esc(sh ? sh.name : 'Not assigned')],['Availability', avail],['Delivery','Within Pathri'],...(inCart?[['In your cart',`<a href="${hashFor('customer','cart')}">${inCart} · View cart</a>`]]:[])])}</div>
+      <div class="notice o" style="margin-top:10px">Prices and shops shown here are demo data.</div>
+      <div class="stickybar"><div class="inner">
+        ${sell ? `<div class="step light" role="group" aria-label="Quantity to add" style="height:52px"><button type="button" style="height:52px;width:44px" data-action="dqDec" aria-label="Decrease quantity">−</button><span style="min-width:26px;font-size:16px">${dq}</span><button type="button" style="height:52px;width:44px" data-action="dqInc" aria-label="Increase quantity">+</button></div>
+        <button type="button" class="btn primary" style="flex:1;min-height:52px;font-size:15px" data-action="addDetail" data-id="${esc(p.id)}">Add to cart · ${money((Number(p.price)||0)*dq)}</button>`
+        : `<button type="button" class="btn ghost" style="flex:1;min-height:52px" disabled>${sellLabel(p)}</button>`}
+      </div></div>
+    </div></div></div>`;
+};
+V.customer.cart = () => {
+  const lines = Cart.lines(), cm = catMap();
+  if(!lines.length) return `<div class="page">${pageHead('Your cart')}<div class="card empty big"><div class="ring">${icon('bag',56)}<i>${icon('plus',16)}</i></div><b>Your cart is empty</b><p>Pick rice, pens, cleaners or festival items and we’ll bring them to your door in Pathri.</p>
+    <a class="btn primary" style="min-height:48px;padding:0 24px" href="${hashFor('customer','catalog')}">Start shopping</a>
+    <div class="xs muted" style="margin-top:18px;font-weight:700;letter-spacing:.06em">TRY A CATEGORY</div><div style="margin-top:8px">${chipsRow('')}</div></div></div>`;
+  const total = Cart.subtotal();
+  return `<div class="page">${pageHead('Your cart', `${Cart.count()} item${Cart.count()===1?'':'s'}`, `<button type="button" class="btn sm danger" data-action="clearCart">Clear cart</button>`)}
+    <div class="cols2" style="align-items:start"><div class="card" style="padding:4px 16px">
+      ${lines.map(l => { const p = l.p; return `<div class="cline">${thumb(p,cm)}<div style="flex:1;min-width:0"><div class="nm"><a href="${hashFor('customer','product',p.id)}" style="text-decoration:none">${esc(p.name)}</a></div><div class="xs muted">${money(p.price)} · ${esc(p.unit||'')}</div>
+        <div style="margin-top:6px">${ctl(p)}</div></div><div class="lt"><b>${money(l.total)}</b><button type="button" class="lnkbtn" data-action="cartRemove" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button></div></div>`; }).join('')}</div>
+    <div><div class="card"><h3>Bill summary</h3><div style="margin-top:8px">${kvTable([[`Item total (${Cart.count()} items)`, money(total)],['Delivery','Set at checkout']])}</div>
+      <div class="row between" style="margin-top:8px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px"><b>Subtotal</b><b style="font-size:20px">${money(total)}</b></div></div>
+      <div class="notice o" style="margin-top:12px">Demo prices. Delivery fee, 25% advance and UPI arrive with checkout in Phase 5.</div>
+      <div class="stickybar"><div class="inner"><button type="button" class="btn primary block" style="min-height:52px;justify-content:space-between;font-size:15px" data-action="soon" data-msg="Checkout arrives in Phase 5"><span>${money(total)} · ${Cart.count()} items</span><span>Checkout →</span></button></div></div></div></div></div>`;
+};
 V.customer.orders = () => {
   const os = DB.get('orders', o => o.customerId === DEMO_USER).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   return `<div class="page">${pageHead('Your orders')}
     ${tableHtml(['Order','Status','Placed',{t:'Total',num:true}], os.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${chip(o.status,statusTone(o.status))}</td><td>${esc(fmtDT(o.createdAt))}</td><td class="num">${money(o.total)}</td></tr>`),
-      empty('receipt','No orders yet','Your orders will show up here once you place one.',`<button type="button" class="btn primary" data-action="goView" data-role="customer" data-view="catalog">Start shopping</button>`))}
+      empty('receipt','No orders yet','Your orders will show up here once you place one.',`<a class="btn primary" href="${hashFor('customer','catalog')}">Start shopping</a>`))}
   </div>`;
 };
 V.customer.profile = () => {
@@ -728,11 +1213,12 @@ V.rider.earnings = () => {
 /* ----- Admin ----- */
 V.admin.dashboard = () => {
   const c = DB.counts(), m = DB.meta();
+  const lowStock = DB.get('products', p => typeof p.stock === 'number' && p.stock <= LOW_STOCK).length;
   const backupNote = UI.lastExport ? `Last backup exported ${fmtDT(UI.lastExport)}.` : 'No backup has been exported from this browser yet.';
   return `<div class="page">${pageHead('Admin dashboard','Overview of local demo data')}
     <div class="grid g4 resp">${stat('Orders',c.orders)}${stat('Products',c.products)}${stat('Shops',c.shops)}${stat('Users / riders',c.users+' / '+c.riders)}</div>
     <div class="cols2">
-      <div class="card"><h3>Database</h3><div style="margin-top:8px">${kvTable([['Storage',esc(DB.info.storage)],['Status',DB.info.status==='ok'?chip('Healthy','g'):chip('Needs attention','o')],['Version','v'+m.dbVersion],['Last change',esc(fmtDT(m.updatedAt))]])}</div></div>
+      <div class="card"><h3>Database</h3><div style="margin-top:8px">${kvTable([['Storage',esc(DB.info.storage)],['Status',DB.info.status==='ok'?chip('Healthy','g'):chip('Needs attention','o')],['Version','v'+m.dbVersion],['Low-stock / out-of-stock products',String(lowStock)],['Last change',esc(fmtDT(m.updatedAt))]])}</div></div>
       <div class="card"><h3>Backup</h3><p class="muted small" style="margin:8px 0 14px">${esc(backupNote)}</p><button type="button" class="btn primary" data-action="goView" data-role="admin" data-view="backup">Open backup tools</button></div>
     </div>
     <div class="notice o">Order management, SLA tracking and packing lists arrive in Phase 6.</div></div>`;
@@ -742,11 +1228,36 @@ V.admin.orders = () => {
   return `<div class="page">${pageHead('Orders','Full order management arrives in Phase 6')}
     ${tableHtml(['Order','Status','Placed',{t:'Total',num:true},''], os.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${chip(o.status,statusTone(o.status))}</td><td>${esc(fmtDT(o.createdAt))}</td><td class="num">${money(o.total)}</td><td class="num">${delBtn('orders',o.id,o.id)}</td></tr>`), empty('receipt','No orders yet','Orders placed by customers will appear here.'))}</div>`;
 };
+function adminRow(p, cm, sm){
+  const id = esc(p.id), c = cm[p.categoryId], sh = sm[p.shopId], st = typeof p.stock === 'number' ? p.stock : '';
+  const stCls = st === 0 ? 'zero' : (st !== '' && st <= LOW_STOCK ? 'low' : '');
+  return `<tr><td><span class="th ${tintOf(p,cm)}" ${artAttrs(p)}>${visual(p)}</span></td>
+    <td><b>${esc(p.name)}</b>${p.demo?' '+chip('demo','n'):''}<div class="xs muted">${esc(p.unit||'')} · ${esc(sh ? sh.name : 'No shop')}</div></td>
+    <td>${esc(c ? (c.short||c.name) : '—')}${p.sub?`<div class="xs muted">${esc(p.sub)}</div>`:''}</td>
+    <td><label class="sr" for="pr_${id}">Price of ${esc(p.name)}</label><input class="in" id="pr_${id}" type="number" min="0" max="100000" step="0.5" inputmode="decimal" value="${esc(p.price ?? 0)}" data-inline="price" data-id="${id}"></td>
+    <td><label class="sr" for="st_${id}">Stock of ${esc(p.name)}</label><input class="in ${stCls}" id="st_${id}" type="number" min="0" max="100000" step="1" inputmode="numeric" value="${esc(st)}" data-inline="stock" data-id="${id}"></td>
+    <td><button type="button" class="sw" role="switch" aria-checked="${p.isAvailable !== false}" data-action="toggleProdAvail" data-id="${id}" aria-label="Available to customers: ${esc(p.name)}"><i></i></button></td>
+    <td class="num"><button type="button" class="btn ghost sm" data-action="editProduct" data-id="${id}" aria-label="Edit ${esc(p.name)}">${icon('edit',16)}Edit</button> ${delBtn('products',p.id,p.name)}</td></tr>`;
+}
+function adminTableHtml(){
+  const cm = catMap(), sm = shopMap(), tk = tokensOf(UI.adm.q);
+  let ps = DB.get('products');
+  if(UI.adm.cat) ps = ps.filter(p => p.categoryId === UI.adm.cat);
+  if(UI.adm.low) ps = ps.filter(p => typeof p.stock === 'number' && p.stock <= LOW_STOCK);
+  if(tk.length) ps = ps.filter(p => tk.every(t => norm(p.name + ' ' + (p.sub||'') + ' ' + ((cm[p.categoryId]||{}).name||'')).includes(t)));
+  ps.sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  const head = `<p class="xs muted" id="pcountA" style="margin-bottom:8px">${ps.length} of ${DB.counts().products} products</p>`;
+  if(!ps.length) return head + empty('box','No products match','Adjust the search or filters, or add a product.');
+  return head + `<div class="table-wrap"><table class="wide"><thead><tr><th></th><th>Product</th><th>Category</th><th>Price ₹</th><th>Stock</th><th>Available</th><th></th></tr></thead><tbody>${ps.map(p => adminRow(p, cm, sm)).join('')}</tbody></table></div>`;
+}
 V.admin.products = () => {
-  const cats = Object.fromEntries(DB.get('categories').map(c => [c.id,c.name]));
-  const ps = DB.get('products');
-  return `<div class="page">${pageHead('Products',`${ps.length} item(s)`,`<button type="button" class="btn outline" data-action="loadSamples">${icon('plus',18)}Load sample products</button>`)}
-    ${tableHtml(['Name','Category',{t:'Price',num:true},''], ps.map(p => `<tr><td><b>${esc(p.name)}</b>${p.demo?` ${chip('sample','n')}`:''}</td><td>${esc(cats[p.categoryId]||'—')}</td><td class="num">${money(p.price)}</td><td class="num">${delBtn('products',p.id,p.name)}</td></tr>`), empty('box','No products yet','Full product management arrives in Phase 2. Load sample products to try the app.'))}</div>`;
+  const lowN = DB.get('products', p => typeof p.stock === 'number' && p.stock <= LOW_STOCK).length;
+  return `<div class="page">${pageHead('Products','Prices and shops are demo data', `<div class="row wrap"><button type="button" class="btn outline" data-action="loadSamples">${icon('download',18)}Load demo catalog</button><button type="button" class="btn primary" data-action="addProduct">${icon('plus',18)}Add product</button></div>`)}
+    <div class="filters"><label class="sr" for="aq">Search products</label><input id="aq" type="search" placeholder="Search products…" value="${esc(UI.adm.q)}" autocomplete="off">
+      <label class="sr" for="acat">Filter by category</label><select id="acat" data-change="admCat"><option value="">All categories</option>${DB.get('categories').sort((a,b)=>(a.order||0)-(b.order||0)).map(c => `<option value="${esc(c.id)}" ${UI.adm.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+      <button type="button" class="swbtn" role="switch" aria-checked="${UI.adm.low}" data-action="toggleLow">${UI.adm.low?'✓ ':''}Low stock (${lowN})</button></div>
+    <div id="ptable">${adminTableHtml()}</div>
+    <p class="xs muted">Price and stock save when you leave the field. The switch makes a product visible or unavailable to customers.</p></div>`;
 };
 V.admin.shops = () => {
   const ss = DB.get('shops');
@@ -776,7 +1287,7 @@ V.admin.settings = () => {
 };
 const BackupState = { loading:false, name:'', size:0, parsed:null, report:null, readError:'' };
 V.admin.backup = () => {
-  const c = DB.counts(), m = DB.meta(), file = '', pre = (() => { try{ return localStorage.getItem(KEYS.pre); }catch(e){ return null; } })();
+  const c = DB.counts(), m = DB.meta(), pre = (() => { try{ return localStorage.getItem(KEYS.pre); }catch(e){ return null; } })();
   const rows = COLLECTIONS.map(k => `<div class="kv"><span>${k}</span><b>${c[k]}</b></div>`).join('');
   let imp;
   if(BackupState.loading) imp = `<div class="card flat" aria-busy="true"><div class="skel" style="height:18px;width:50%"></div><div class="skel" style="height:14px;width:80%;margin-top:12px"></div><div class="skel" style="height:14px;width:65%;margin-top:8px"></div></div>`;
@@ -793,11 +1304,11 @@ V.admin.backup = () => {
   } else imp = '';
   return `<div class="page">${pageHead('Backup and restore','Keep a full copy of every collection. Data lives in this browser only.',`<div class="row">${chip(DB.info.status==='ok'?'Storage healthy':'Needs attention',DB.info.status==='ok'?'g':'o')}${chip('DB version '+m.dbVersion,'n')}</div>`)}
     <div class="cols2">
-      <section class="card f"><div class="row"><span class="ico g">${icon('download',24)}</span><div><h3>Export full backup</h3><p class="muted small">One JSON file with all collections and settings</p></div></div>
+      <section class="card f"><div class="row"><span class="ico g">${icon('download',24)}</span><div><h3>Export full backup</h3><p class="muted small">One JSON file with all collections and settings (includes products and categories)</p></div></div>
         <div class="table-wrap" style="padding:2px 14px">${rows}</div>
         <p class="small muted">File name: <b style="color:var(--ink)">pathri-delivery-backup-${localDate()}.json</b></p>
         <button type="button" class="btn primary block" data-action="export" style="min-height:48px">${icon('download',20)}Download backup</button>
-        <div class="notice n">${UI.lastExport?`Last export: ${esc(fmtDT(UI.lastExport))}. `:'Not exported yet from this browser. '}Save backups somewhere outside the browser: clearing site data deletes this database.</div>
+        <div class="notice n">${UI.lastExport?`Last export: ${esc(fmtDT(UI.lastExport))}. `:'Not exported yet from this browser. '}Save backups somewhere outside the browser: clearing site data deletes this database. The shopping cart is device-local and is not part of backups.</div>
       </section>
       <section class="card f"><div class="row"><span class="ico o">${icon('upload',24)}</span><div><h3>Import and restore</h3><p class="muted small">Choose a backup, preview it, then confirm</p></div></div>
         <div class="drop" id="dropZone"><p><b>Drop a backup file here</b></p><p class="xs muted" style="margin:4px 0 10px">or</p>
@@ -812,35 +1323,62 @@ V.admin.backup = () => {
 /* =====================================================================
    RENDER
    ===================================================================== */
+function cartBadge(){ return `<span class="cbadge" data-cartbadge ${Cart.count()?'':'hidden'}>${Cart.count()>99?'99+':Cart.count()}</span>`; }
 function renderChrome(){
   document.body.dataset.role = UI.role;
-  const s = settings(), nav = ROLES[UI.role].nav;
+  const s = settings(), nav = ROLES[UI.role].nav, act = navActive();
+  const badge = id => (UI.role === 'customer' && id === 'cart') ? cartBadge() : '';
   $('#topbar').innerHTML = `<a class="brand" href="#/${UI.role}/${nav[0].id}" aria-label="${esc(s.storeName)} home">${LOGO}<span class="brand-name">Pathri <b>Delivery</b></span></a>
     <button type="button" class="loc" data-action="openLocation" aria-label="Delivery location: ${esc(s.city)} ${esc(s.pin)}. Change">${icon('pin',18,'style="color:var(--green)"')}<span><small>DELIVERING TO</small><span class="t">${esc(s.city)} ${esc(s.pin)}</span></span>${icon('chev',16)}</button>
     <span class="spacer"></span>
     <div class="roles" role="group" aria-label="Development role switch — not authentication"><span class="lbl">DEV ROLE</span>${Object.keys(ROLES).map(r => `<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===UI.role}">${ROLES[r].label}</button>`).join('')}</div>
     <button type="button" class="avatar" data-action="openAccount" aria-label="Account and profile">${icon('user',22)}</button>`;
   $('#sidebar').innerHTML = `<a class="brand" href="#/${UI.role}/${nav[0].id}">${LOGO}<span class="brand-name">Pathri <b>Delivery</b></span></a>
-    ${nav.map(n => `<button type="button" class="nav" data-action="nav" data-view="${n.id}" ${n.id===UI.view?'aria-current="page"':''}>${icon(n.icon,22)}${esc(n.label)}</button>`).join('')}
+    ${nav.map(n => `<button type="button" class="nav" data-action="nav" data-view="${n.id}" ${n.id===act?'aria-current="page"':''}>${icon(n.icon,22)}${esc(n.label)}${badge(n.id)}</button>`).join('')}
     <div class="note">Demo mode. Data stays in this browser. Role switching is for development only.</div>`;
-  $('#bottomnav').innerHTML = nav.map(n => `<button type="button" data-action="nav" data-view="${n.id}" ${n.id===UI.view?'aria-current="page"':''}>${icon(n.icon,24)}<span>${esc(n.label)}</span></button>`).join('');
+  $('#bottomnav').innerHTML = nav.map(n => `<button type="button" data-action="nav" data-view="${n.id}" ${n.id===act?'aria-current="page"':''}>${icon(n.icon,24)}<span>${esc(n.label)}</span>${badge(n.id)}</button>`).join('');
   const parts = [];
   if(DB.info.status !== 'ok') parts.push('Saved data was not loaded. Changes are not being saved until you choose how to continue.');
   if(DB.info.storage === 'memory') parts.push(DB.info.message || 'Browser storage unavailable. Changes will not be kept.');
   $('#banner').textContent = parts.join(' ');
+  syncTopbarHeight();
 }
-function render(){
-  renderChrome();
+function syncTopbarHeight(){ const t = $('#topbar'); if(t) document.documentElement.style.setProperty('--tbh', t.offsetHeight + 'px'); }
+function renderMain(){
   const main = $('#main');
   try{
     const fn = V[UI.role][UI.view];
-    main.innerHTML = fn ? fn() : empty('info','Not found','This page does not exist.');
+    main.innerHTML = fn ? fn(UI.param) : empty('info','Not found','This page does not exist.');
   }catch(err){
     console.error(err);
     main.innerHTML = `<div class="page">${empty('alert','Something went wrong','This page could not be displayed. Your data is untouched.')}</div>`;
   }
-  const title = ROLES[UI.role].nav.find(n => n.id === UI.view);
+  updateFloat();
+}
+function render(){
+  renderChrome();
+  if(UI.role === 'customer'){ const r = Cart.reconcile(); notifyReconcile(r); }
+  renderMain();
+  const title = ROLES[UI.role].nav.find(n => n.id === navActive());
   document.title = `${title ? title.label + ' · ' : ''}Pathri Delivery`;
+}
+function notifyReconcile(r){
+  if(r.removed.length) Toast.show(`${r.removed.length} item${r.removed.length===1?' is':'s are'} no longer available and ${r.removed.length===1?'was':'were'} removed from your cart`, 'info', 5000);
+  else if(r.adjusted.length) Toast.show('Some quantities were reduced to match available stock', 'info', 4500);
+}
+/* Cart changes update controls in place (no full re-render) so scroll position and search focus are kept. */
+function updateFloat(){
+  const el = $('#floatCart'); if(!el) return;
+  const n = Cart.count(), show = UI.role === 'customer' && ['home','catalog','search'].includes(UI.view) && n > 0;
+  el.innerHTML = show ? `<a href="${hashFor('customer','cart')}" aria-label="View cart: ${n} items, ${money(Cart.subtotal())}"><span>${n} item${n===1?'':'s'} · ${money(Cart.subtotal())}</span><span>View cart →</span></a>` : '';
+}
+function refreshCartUI(){
+  const r = Cart.reconcile(); notifyReconcile(r);
+  $$('[data-ctl]').forEach(el => { const p = DB.getById('products', el.dataset.ctl); if(p) el.innerHTML = ctl(p); });
+  $$('[data-cartbadge]').forEach(el => { const n = Cart.count(); el.textContent = n > 99 ? '99+' : n; el.hidden = n === 0; });
+  const mc = $('#minicart'); if(mc) mc.innerHTML = miniCartInner();
+  updateFloat();
+  if(UI.role === 'customer' && (UI.view === 'cart' || UI.view === 'product')) renderMain();
 }
 
 /* =====================================================================
@@ -897,44 +1435,135 @@ async function handleStartupProblem(){
     navigate('admin','backup'); Toast.show('Choose a backup file to restore.', 'info', 4500);
   } else {
     const sure = await Modal.confirm({ title:'Start with an empty database?', tone:'danger', confirmLabel:'Start fresh', dismissible:false,
-      html:`<p>The app will create a new empty database with default categories. The previous saved data stays available as the aside copy.</p>` });
+      html:`<p>The app will create a new database with the default demo catalog. The previous saved data stays available as the aside copy.</p>` });
     if(sure){ DB.resolveFresh(); render(); Toast.show('Started with a fresh database.', 'success'); }
     else handleStartupProblem();
   }
 }
 
 /* =====================================================================
-   ACTIONS (one delegated listener — no duplicate handlers)
+   PRODUCT FORM (admin add / edit)
    ===================================================================== */
-const SAMPLE_PRODUCTS = [
-  ['Wheat flour (atta) 5 kg',235,'cat_general'],['Toor dal 1 kg',165,'cat_general'],['Sunflower oil 1 L',140,'cat_general'],
-  ['A4 notebook, 200 pages',68,'cat_stationery'],['Ball pen, pack of 10',50,'cat_stationery'],
-  ['Floor cleaner 1 L',89,'cat_cleaning'],['Pooja kumkum pack',25,'cat_festival'],['Decorative toran',120,'cat_wedding']
-];
+function subOptions(catId, selected){
+  const c = DB.getById('categories', catId), subs = (c && c.subs) || [];
+  return `<option value="">None</option>` + subs.map(s => `<option value="${esc(s)}" ${s===selected?'selected':''}>${esc(s)}</option>`).join('');
+}
+function productFormHtml(p){
+  const cats = DB.get('categories', c => c.kind !== 'service').sort((a,b)=>(a.order||0)-(b.order||0));
+  const shops = DB.get('shops'), v = p || {name:'',categoryId:cats[0]?cats[0].id:'',sub:'',shopId:'',price:'',unit:'',stock:10,description:'',image:'',isAvailable:true};
+  return `<form class="f" data-modalform novalidate>
+    <div class="fld"><label for="pf_n">Name</label><input id="pf_n" name="name" required maxlength="80" value="${esc(v.name)}"></div>
+    <div class="f2"><div class="fld"><label for="pf_c">Category</label><select id="pf_c" name="categoryId" data-change="catSub">${cats.map(c => `<option value="${esc(c.id)}" ${c.id===v.categoryId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="fld"><label for="f_sub">Subcategory</label><select id="f_sub" name="sub">${subOptions(v.categoryId, v.sub)}</select></div></div>
+    <div class="fld"><label for="pf_s">Shop (demo data)</label><select id="pf_s" name="shopId"><option value="">No shop</option>${shops.map(s => `<option value="${esc(s.id)}" ${s.id===v.shopId?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+    <div class="f3"><div class="fld"><label for="pf_p">Price ₹</label><input id="pf_p" name="price" type="number" min="0" max="100000" step="0.5" inputmode="decimal" required value="${esc(v.price)}"></div>
+      <div class="fld"><label for="pf_u">Unit</label><input id="pf_u" name="unit" maxlength="24" placeholder="1 kg" value="${esc(v.unit||'')}"></div>
+      <div class="fld"><label for="pf_st">Stock</label><input id="pf_st" name="stock" type="number" min="0" max="100000" step="1" inputmode="numeric" required value="${esc(v.stock ?? '')}"></div></div>
+    <div class="fld"><label for="pf_d">Description</label><textarea id="pf_d" name="description" maxlength="300">${esc(v.description||'')}</textarea></div>
+    <div class="fld"><label for="pf_i">Image URL (optional)</label><input id="pf_i" name="image" type="url" inputmode="url" placeholder="https://…" value="${esc(v.image||'')}"><div class="hint">Leave empty to use the built-in illustration.</div></div>
+    <label class="row" style="font-weight:600;font-size:14px"><input type="checkbox" name="isAvailable" ${v.isAvailable!==false?'checked':''} style="width:22px;height:22px"> Available to customers</label></form>`;
+}
+function readProductForm(f){
+  const d = Object.fromEntries(new FormData(f));
+  const name = String(d.name||'').trim(), price = Number(d.price), stock = Number(d.stock), image = String(d.image||'').trim();
+  if(!name) return {error:'Enter a product name.'};
+  if(name.length > 80) return {error:'Name is too long (80 characters max).'};
+  if(String(d.price).trim() === '' || !isFinite(price) || price < 0 || price > 100000) return {error:'Price must be a number from 0 to 100000.'};
+  if(String(d.stock).trim() === '' || !Number.isInteger(stock) || stock < 0 || stock > 100000) return {error:'Stock must be a whole number from 0 to 100000.'};
+  if(image && !/^https?:\/\/\S+$/i.test(image)) return {error:'Image URL must start with http:// or https://'};
+  if(!DB.getById('categories', d.categoryId)) return {error:'Choose a category.'};
+  return {data:{ name, categoryId:d.categoryId, sub:d.sub||'', shopId:d.shopId||null, price:Math.round(price*100)/100, unit:String(d.unit||'').trim(), stock, description:String(d.description||'').trim(), image, isAvailable:!!d.isAvailable }};
+}
+async function openProductModal(p){
+  const editing = !!p;
+  const actions = [];
+  if(editing) actions.push({label:'Delete',variant:'danger',value:'del'});
+  actions.push({label:'Cancel',variant:'ghost',value:false});
+  actions.push({label:editing?'Save product':'Add product',variant:'primary',value:'saved',onClick(m){
+    const r = readProductForm(m.querySelector('form'));
+    if(r.error){ Toast.show(r.error,'error'); return false; }
+    try{
+      if(editing) DB.update('products', p.id, r.data); else DB.insert('products', r.data);
+    }catch(e){ Toast.show(e.message,'error'); return false; }
+  }});
+  const v = await Modal.open({ title: editing ? 'Edit product' : 'Add product', wide:true, html:productFormHtml(p), actions });
+  if(v === 'saved'){ render(); Toast.show(editing ? 'Product saved' : 'Product added'); }
+  else if(v === 'del') await deleteRecord('products', p.id, p.name);
+}
+async function deleteRecord(coll, id, name){
+  const ok = await Modal.confirm({ title:`Delete ${coll.replace(/s$/,'')}?`, tone:'danger', confirmLabel:'Delete', cancelLabel:'Keep', message:`“${name}” will be removed. This cannot be undone (export a backup first if unsure).` });
+  if(ok){ DB.delete(coll, id); render(); Toast.show('Deleted'); }
+}
+/* Adds any demo catalog items that are missing (never overwrites or removes existing records). */
+function loadDemoCatalog(){
+  let added = 0;
+  CATEGORY_DEFS.forEach(d => { if(!DB.getById('categories', d.id)) DB.insert('categories', clone(d)); });
+  SHOP_DEFS.forEach(s => { if(!DB.getById('shops', s.id)) DB.insert('shops', clone(s)); });
+  const names = new Set(DB.get('products').map(p => norm(p.name) + '|' + norm(p.unit)));
+  SEED_PRODUCTS.forEach(r => {
+    if(DB.getById('products', r.id) || names.has(norm(r.name) + '|' + norm(r.unit))) return;
+    DB.insert('products', clone(r)); added++;
+  });
+  return added;
+}
+
+/* =====================================================================
+   ACTIONS (delegated listeners, registered once)
+   ===================================================================== */
 const TEST_RECORDS = {
-  products:()=>({name:'Test product',price:10,demo:true}), categories:()=>({name:'Test category',tone:'g',icon:'bag',order:99}),
+  products:()=>({name:'Test product',price:10,stock:5,isAvailable:true,demo:true}), categories:()=>({name:'Test category',tone:'g',icon:'bag',order:99}),
   shops:()=>({name:'Test shop',phone:'',address:'Pathri'}), orders:()=>({status:'placed',total:0,items:[],customerId:DEMO_USER}),
   users:()=>({name:'Test user',role:'customer'}), riders:()=>({name:'Test rider',vehicle:'EV scooter',online:false}),
   transactions:()=>({type:'test',amount:0}), tracking:()=>({orderId:'test'}), settings:()=>({key:'test'})
 };
+function cartResultToast(r, name){
+  if(!r.ok) Toast.show(r.reason === 'unavailable' ? `${name} is unavailable` : r.reason === 'missing' ? 'This product no longer exists' : 'Could not update the cart', 'error');
+  else if(r.capped) Toast.show(`Only ${r.qty} available in stock`, 'info');
+}
 const Actions = {
   nav(el){ navigate(UI.role, el.dataset.view); },
-  goView(el){ navigate(el.dataset.role || UI.role, el.dataset.view); },
+  goView(el){ navigate(el.dataset.role || UI.role, el.dataset.view, el.dataset.param); },
   role(el){ setRole(el.dataset.role); },
   soon(el){ Toast.show(el.dataset.msg || 'Coming in a later phase', 'info'); },
-  catTile(el){ UI.catFilter = el.dataset.id; navigate('customer','catalog'); },
-  filterCat(el){ UI.catFilter = el.dataset.id; render(); },
+  back(){ if(UI.navDepth > 1) history.back(); else navigate('customer','catalog'); },
+  /* cart */
+  cartAdd(el){ const p = DB.getById('products', el.dataset.id); const r = Cart.add(el.dataset.id, 1); cartResultToast(r, p ? p.name : ''); refreshCartUI(); },
+  cartInc(el){ const p = DB.getById('products', el.dataset.id); const r = Cart.inc(el.dataset.id); cartResultToast(r, p ? p.name : ''); refreshCartUI(); },
+  cartDec(el){ Cart.dec(el.dataset.id); refreshCartUI(); },
+  cartRemove(el){ Cart.remove(el.dataset.id); refreshCartUI(); Toast.show('Item removed', 'info', 2200); },
+  async clearCart(){
+    if(!Cart.count()) return;
+    const ok = await Modal.confirm({ title:'Clear your cart?', tone:'danger', confirmLabel:'Clear cart', cancelLabel:'Keep items', message:`This removes all ${Cart.count()} item(s) from your cart.` });
+    if(ok){ Cart.clear(); refreshCartUI(); Toast.show('Cart cleared', 'info', 2500); }
+  },
+  dqInc(){ const p = DB.getById('products', UI.param); if(!p) return; UI.dq = Math.min(Math.max(1, Cart.limit(p)), UI.dq + 1); renderMain(); },
+  dqDec(){ UI.dq = Math.max(1, UI.dq - 1); renderMain(); },
+  addDetail(el){
+    const p = DB.getById('products', el.dataset.id); const r = Cart.add(el.dataset.id, UI.dq); cartResultToast(r, p ? p.name : '');
+    if(r.ok){ Toast.show(`Added ${UI.dq} × ${p.name}`); UI.dq = 1; }
+    refreshCartUI();
+  },
+  /* catalog filters */
+  setSub(el){ UI.sub = el.dataset.sub; render(); },
+  sCat(el){ UI.sCat = el.dataset.id; render(); },
+  toggleAvail2(){ UI.avail = !UI.avail; saveUI(); render(); },
+  clearQ(){
+    UI.q = ''; const q = $('#q'); if(q) q.value = '';
+    if(UI.view === 'search'){ history.replaceState(null,'',hashFor('customer','search')); const r = $('#results'); if(r) r.innerHTML = searchResultsHtml(); const s = $('#sugg'); if(s) s.innerHTML = ''; }
+    const sx = $('.sx'); if(sx) sx.hidden = true; if(q) q.focus();
+  },
+  /* chrome */
   openLocation(){
     const s = settings();
     Modal.open({ title:'Delivery location', icon:'pin', html:`<div class="card flat row" style="margin-top:4px"><span class="ico g">${icon('check',22)}</span><div><b>${esc(s.city)}, ${esc(s.state||'Maharashtra')} ${esc(s.pin)}</b><div class="small muted">Currently delivering here</div></div></div><p class="small muted" style="margin-top:12px">Pathri is the only delivery area for now.</p>`, actions:[{label:'Close',variant:'primary',value:true}] });
   },
   openAccount(){
     const u = DB.getById('users', DEMO_USER) || {name:'Guest'};
-    const extra = UI.role === 'customer' ? '' : '';
     Modal.open({ title:'Account', icon:'user', html:`<div style="margin-top:4px">${kvTable([['Name',esc(u.name)],['Active role',esc(ROLES[UI.role].label)]])}</div>
-      <div class="notice o" style="margin-top:12px">You are using a <b>development role switch</b>. This is not secure sign-in. Real accounts require a backend such as Firebase Authentication.</div>${extra}`,
+      <div class="notice o" style="margin-top:12px">You are using a <b>development role switch</b>. This is not secure sign-in. Real accounts require a backend such as Firebase Authentication.</div>`,
       actions: UI.role === 'customer' ? [{label:'Close',variant:'ghost',value:false},{label:'Open profile',variant:'primary',value:true,onClick(){ navigate('customer','profile'); }}] : [{label:'Close',variant:'primary',value:true}] });
   },
+  /* backup */
   export(){
     try{
       const data = DB.exportAll();
@@ -957,11 +1586,16 @@ const Actions = {
     DB.update('riders', r.id, { online:!r.online }); render();
     Toast.show(r.online ? 'You are offline' : 'You are online', 'info', 2200);
   },
-  loadSamples(){
-    const have = new Set(DB.get('products').map(p => p.name)); let n = 0;
-    SAMPLE_PRODUCTS.forEach(([name,price,categoryId]) => { if(!have.has(name)){ DB.insert('products',{name,price,categoryId,unit:'',active:true,demo:true}); n++; } });
-    render(); Toast.show(n ? `${n} sample product(s) added` : 'Sample products are already loaded', n ? 'success' : 'info');
+  /* admin products */
+  loadSamples(){ const n = loadDemoCatalog(); render(); Toast.show(n ? `${n} demo product(s) added` : 'Demo catalog is already loaded', n ? 'success' : 'info'); },
+  addProduct(){ openProductModal(null); },
+  editProduct(el){ const p = DB.getById('products', el.dataset.id); if(p) openProductModal(p); },
+  toggleProdAvail(el){
+    const p = DB.getById('products', el.dataset.id); if(!p) return;
+    DB.update('products', p.id, { isAvailable: p.isAvailable === false });
+    $('#ptable').innerHTML = adminTableHtml(); Toast.show(p.isAvailable === false ? `${p.name} is now available` : `${p.name} is now unavailable`, 'info', 2500);
   },
+  toggleLow(){ UI.adm.low = !UI.adm.low; render(); },
   addShop(){
     Modal.open({ title:'Add partner shop', wide:false, html:`<form class="f" data-modalform><div class="fld"><label for="ns_n">Shop name</label><input id="ns_n" name="name" required maxlength="80"></div>
       <div class="fld"><label for="ns_p">Phone</label><input id="ns_p" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div>
@@ -973,11 +1607,7 @@ const Actions = {
         render(); Toast.show('Shop added');
       }}] });
   },
-  async delRecord(el){
-    const { coll, id, name } = el.dataset;
-    const ok = await Modal.confirm({ title:`Delete ${coll.replace(/s$/,'')}?`, tone:'danger', confirmLabel:'Delete', cancelLabel:'Keep', message:`“${name}” will be removed. This cannot be undone (export a backup first if unsure).` });
-    if(ok){ DB.delete(coll, id); render(); Toast.show('Deleted'); }
-  },
+  delRecord(el){ return deleteRecord(el.dataset.coll, el.dataset.id, el.dataset.name); },
   insertTest(){
     try{ const r = DB.insert(UI.inspect, TEST_RECORDS[UI.inspect]()); render(); Toast.show(`Inserted ${r.id}`); }
     catch(e){ Toast.show(e.message,'error'); }
@@ -1004,22 +1634,64 @@ const Forms = {
   }
 };
 
+/* ----- search typing (in-place updates; never re-renders the input) ----- */
+function onSearchInput(inp){
+  const q = inp.value, sx = $('.sx'); if(sx) sx.hidden = !q;
+  if(UI.view === 'search'){
+    UI.q = q; history.replaceState(null, '', hashFor('customer','search', q.trim()));
+    const r = $('#results'); if(r) r.innerHTML = searchResultsHtml();
+    const s = $('#sugg'); if(s) s.innerHTML = '';
+  } else { const s = $('#sugg'); if(s) s.innerHTML = suggestionsHtml(q); }
+}
+function inlineEdit(inp){
+  const id = inp.dataset.id, kind = inp.dataset.inline, p = DB.getById('products', id); if(!p) return;
+  const raw = String(inp.value).trim(), n = Number(raw);
+  if(kind === 'price'){
+    if(raw === '' || !isFinite(n) || n < 0 || n > 100000){ Toast.show('Price must be a number from 0 to 100000.','error'); inp.value = p.price; return; }
+    DB.update('products', id, { price: Math.round(n*100)/100 }); Toast.show(`Price updated: ${p.name}`, 'success', 2000);
+  } else {
+    if(raw === '' || !Number.isInteger(n) || n < 0 || n > 100000){ Toast.show('Stock must be a whole number from 0 to 100000.','error'); inp.value = p.stock ?? ''; return; }
+    DB.update('products', id, { stock:n }); Toast.show(`Stock updated: ${p.name}`, 'success', 2000);
+    inp.classList.toggle('zero', n === 0); inp.classList.toggle('low', n > 0 && n <= LOW_STOCK);
+  }
+}
+
 let wired = false;
 function wireOnce(){
   if(wired) return; wired = true;
   Modal.setupOnce();
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-action]'); if(!t) return;
-    const fn = Actions[t.dataset.action]; if(fn){ e.preventDefault(); fn(t, e); }
+    const t = e.target.closest('[data-action]');
+    if(t){ const fn = Actions[t.dataset.action]; if(fn){ e.preventDefault(); fn(t, e); } }
+    if(!e.target.closest('.sfield')){ const s = $('#sugg'); if(s) s.innerHTML = ''; }
   });
   document.addEventListener('submit', e => {
     const f = e.target.closest('form[data-form]'); if(!f) return;
     e.preventDefault(); const fn = Forms[f.dataset.form]; if(fn) fn(f);
   });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if(t.id === 'q') onSearchInput(t);
+    else if(t.id === 'aq'){ UI.adm.q = t.value; const el = $('#ptable'); if(el) el.innerHTML = adminTableHtml(); }
+  });
+  document.addEventListener('focusin', e => { if(e.target.id === 'q' && UI.view !== 'search' && e.target.value){ const s = $('#sugg'); if(s) s.innerHTML = suggestionsHtml(e.target.value); } });
+  document.addEventListener('keydown', e => {
+    if(e.target.id !== 'q') return;
+    if(e.key === 'Enter'){ const v = e.target.value.trim(); if(v){ e.preventDefault(); if(UI.view === 'search'){ const s = $('#sugg'); if(s) s.innerHTML=''; } else navigate('customer','search',v); } }
+    else if(e.key === 'Escape'){ const s = $('#sugg'); if(s) s.innerHTML = ''; }
+    else if(e.key === 'ArrowDown'){ const a = $('#sugg a'); if(a){ e.preventDefault(); a.focus(); } }
+  });
   document.addEventListener('change', e => {
     const t = e.target;
     if(t.id === 'backupFile'){ loadBackupFile(t.files && t.files[0]); }
-    else if(t.dataset && t.dataset.change === 'inspect'){ UI.inspect = t.value; render(); }
+    else if(t.dataset && t.dataset.inline){ inlineEdit(t); }
+    else if(t.dataset && t.dataset.change){
+      const k = t.dataset.change;
+      if(k === 'inspect'){ UI.inspect = t.value; render(); }
+      else if(k === 'sort'){ UI.sort = t.value; saveUI(); render(); }
+      else if(k === 'admCat'){ UI.adm.cat = t.value; render(); }
+      else if(k === 'catSub'){ const s = $('#f_sub'); if(s) s.innerHTML = subOptions(t.value, ''); }
+    }
   });
   document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('#dropZone'); if(z){ e.preventDefault(); z.classList.add('over'); } });
   document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('#dropZone'); if(z) z.classList.remove('over'); });
@@ -1028,20 +1700,27 @@ function wireOnce(){
     e.preventDefault(); z.classList.remove('over');
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if(f) loadBackupFile(f);
   });
+  /* image load failures fall back to the built-in illustration (error does not bubble, so use capture) */
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if(t && t.tagName === 'IMG' && t.dataset.fallback){ const par = t.parentElement; if(par) par.innerHTML = par.innerHTML.replace(/<img[^>]*>/i,'') + artByKey(par.dataset.art, par.dataset.cat); }
+  }, true);
   window.addEventListener('hashchange', applyHash);
-  document.addEventListener('db:error', e => Toast.show('Could not save to browser storage (it may be full). Export a backup now.', 'error', 7000));
+  window.addEventListener('resize', syncTopbarHeight);
+  document.addEventListener('db:error', () => Toast.show('Could not save to browser storage (it may be full). Export a backup now.', 'error', 7000));
 }
 
 /* ---------- boot ---------- */
 function boot(){
-  DB.init(); loadUI(); wireOnce();
+  DB.init(); Cart.load(); loadUI(); wireOnce();
+  if(DB.info.migratedFrom) Toast.show(`Data upgraded from version ${DB.info.migratedFrom} to ${DB_VERSION}: demo catalog added.`, 'info', 5000);
   if(!location.hash) history.replaceState(null, '', `#/${UI.role}/${UI.last[UI.role] || ROLES[UI.role].nav[0].id}`);
   applyHash();
   handleStartupProblem();
 }
-window.PathriDelivery = { DB, Toast, Modal, validateBackup, UI, version:APP_VERSION };
+window.PathriDelivery = { DB, Cart, Catalog, Toast, Modal, validateBackup, UI, version:APP_VERSION, SEED_PRODUCTS };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
 </body>
-</html>
+  </html>
