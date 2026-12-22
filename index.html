@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pathri Home Delivery, launching 1 January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pathri-coming-soon.vercel.app/">
+<meta property="og:title" content="Pathri Home Delivery - 50% OFF">
+<meta property="og:description" content="Aapka bazaar, aapke darwaze par. Launch 1 January 2027.">
+<meta property="og:image" content="https://pathri-coming-soon.vercel.app/share.jpg">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
 <title>Pathri Home Delivery — Something Good Is Coming</title>
 <style>
 :root{--g:#147a3d;--g2:#0c5f2e;--lime:#d9f36a;--line:#e7eadd;--muted:#6e7b70}
@@ -74,6 +82,18 @@ body dialog{width:min(440px,92vw);max-height:88vh;overflow:auto}
  .hero-actions a{font-size:11px;padding:11px 6px}
  .time-box b{font-size:28px}.time-box small{font-size:8px}
 }
+</style>
+<style>
+.hero-actions #share{grid-column:1/-1;cursor:pointer;font-family:inherit}
+.hero-actions a[href="#offer"]{background:#d9f36a;color:#14351f}
+.hero-actions a[href="#countdown"]{background:#ff9f43;color:#2b1700;border:0}
+.hero-actions a[href="#about"]{background:#fff;color:#0c5f2e;border:0}
+.hero-actions a[href*="instagram"]{background:linear-gradient(90deg,#7b2ff7,#d6246e);color:#fff;border:0}
+.hero-actions #share{background:#1565d8;color:#fff;border:0}
+body #surprise{background:#7b3fe4}
+body .card a.btn{background:#d6246e}
+body #form .go{background:#e8590c;box-shadow:0 5px 0 #9c3a05}
+body #play{background:#1565d8;box-shadow:0 5px 0 #0c3f8a}
 </style>
 </head><body><div class="site" id="site">
 <header class="topbar"><a class="brand" href="#home">🛍️<span><strong>Pathri Home Delivery</strong><small>Your town. Your doorstep.</small></span></a>
@@ -153,6 +173,7 @@ hello:["स्वागत है! अपना नाम लिखें","स�
 pub:["गेम रैंकिंग में आपका नाम सबको दिखेगा।","गेम रँकिंगमध्ये तुमचे नाव सर्वांना दिसेल.","Your name is shown publicly in the game ranking.","Game ranking me aapka naam sabko dikhega."],
 go:["आगे बढ़ें","पुढे चला","Continue","Aage badhein"]};
 const T=k=>S[k][LI[LANG]];
+try{if(localStorage.getItem("v")!=="2"){["phd","pname","pid"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("v","2")}}catch(e){}
 </script>
 <script>
 (function () {
@@ -293,6 +314,18 @@ label("name","name");label("mobile","mob");label("gender","gen");set("#form>butt
 const ag=q("#form .agree span");if(ag){const l=[...ag.querySelectorAll("a")];ag.replaceChildren(T("agree")+" (",l[0]," · ",l[1],")")}
 const tk=q(".ticket");if(tk)tk.innerHTML="<b>50% OFF</b>PHD Delivery";
 let n=0;q("#surprise").onclick=()=>{const f=T("fun").split("|");q("#ft").textContent=f[n++%f.length]};
+
+// share
+q(".hero-actions").insertAdjacentHTML("beforeend",'<button type="button" id="share" class="secondary-btn"></button>');
+const sl=["📤 शेयर करें","📤 शेअर करा","📤 Share","📤 Share karein"][LI[LANG]];q("#share").textContent=sl;
+const url="https://pathri-coming-soon.vercel.app/",msg="Pathri Home Delivery: pehle 31 members ko delivery charge par 50% off! "+url;
+let pic=null;fetch("share.jpg").then(r=>r.ok?r.blob():null).then(b=>{if(b)pic=new File([b],"pathri.jpg",{type:"image/jpeg"})}).catch(()=>{});
+q("#share").onclick=async()=>{
+ const wa=()=>location.href="https://wa.me/?text="+encodeURIComponent(msg);
+ if(!navigator.share)return wa();
+ const d=pic&&navigator.canShare&&navigator.canShare({files:[pic]})?{files:[pic],text:msg}:{title:"Pathri Home Delivery",text:msg};
+ try{await navigator.share(d)}catch(e){if(e.name!=="AbortError")wa()}
+};
 
 // name popup
 let player=db.get("pid");if(!player){player=crypto.randomUUID();db.set("pid",player)}
