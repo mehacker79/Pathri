@@ -1,149 +1,330 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f4eb">
-<meta name="description" content="Pathri Home Delivery is launching on 1 January 2027. Bringing the market to your doorstep.">
-<title>Launching Soon | Pathri Home Delivery</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7ef">
+<meta name="description" content="Pathri Home Delivery is getting ready to bring your local market to your doorstep. Launching 1 January 2027.">
+<title>Pathri Home Delivery — Something Good Is Coming</title>
 <style>
-:root{--cream:#f7f4eb;--paper:#fffdf8;--green:#16833d;--green2:#0e6530;--mint:#e8f4e7;--orange:#f28a45;--ink:#202820;--muted:#758078;--line:#e9e6dc;--shadow:0 10px 30px rgba(38,53,38,.08)}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream)}
-body{min-height:100vh}
-button{font:inherit}
-.app{min-height:100vh;display:flex;flex-direction:column}
-.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:rgba(255,253,248,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-mark{width:44px;height:44px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 5px 12px #16833d33}
-.brand strong{display:block;font-size:18px;letter-spacing:-.5px}
-.brand small{display:block;color:var(--green);font-weight:750;font-size:11px;margin-top:2px}
-.top-pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px #16833d17}
-main{width:min(1120px,calc(100% - 38px));margin:0 auto;flex:1;display:flex;align-items:center;padding:42px 0 50px}
-.content{width:100%}
-.hero{border-radius:26px;padding:clamp(24px,5vw,55px);background:linear-gradient(110deg,#fff0d9 0%,#fff3df 43%,#e8f4e7 100%);position:relative;overflow:hidden;min-height:270px;display:flex;align-items:center;box-shadow:var(--shadow);border:1px solid #eee8d9}
-.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:7%;top:-190px;background:#fff9e8aa}
-.hero:after{content:"🛵";position:absolute;right:7%;bottom:-28px;font-size:clamp(105px,17vw,178px);filter:drop-shadow(0 13px 12px #264b2520);transform:scaleX(-1);z-index:1}
-.hero-copy{position:relative;z-index:2;max-width:620px}
-.location{display:inline-flex;align-items:center;gap:7px;background:#e2f1df;color:var(--green2);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:850}
-.kicker{margin:23px 0 8px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-2.7px;margin:0;max-width:650px}
-h1 span{color:var(--green)}
-.hero p{max-width:470px;color:#69766c;font-size:14px;line-height:1.65;margin:15px 0 0}
-.count-area{margin-top:23px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.2vw,31px);box-shadow:var(--shadow)}
-.count-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}
-.count-head h2{font-size:18px;letter-spacing:-.4px;margin:0}
-.launch-chip{background:var(--tint, #fff0e5);color:#a64d17;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap}
-.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.unit-card{background:#f5f8f0;border:1px solid #e5eddf;border-radius:16px;padding:19px 10px 16px;text-align:center;position:relative;overflow:hidden}
-.unit-card:nth-child(2){background:#fff7ed;border-color:#f5e8d8}
-.unit-card:nth-child(3){background:#f1f6fb;border-color:#e3ebf3}
-.unit-card:nth-child(4){background:#fdf1eb;border-color:#f5e3d9}
-.num{display:block;color:var(--green2);font-size:clamp(34px,5.5vw,58px);font-weight:900;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.unit-card:nth-child(2) .num{color:#c66a2a}.unit-card:nth-child(3) .num{color:#356da5}.unit-card:nth-child(4) .num{color:#d56b3e}
-.unit{display:block;margin-top:9px;color:#7b867d;font-size:10px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
-.date-row{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;color:#5f6d62;font-size:13px;font-weight:750}
-.date-row b{color:var(--green2)}
-.date-icon{width:30px;height:30px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:15px}
-.note{display:flex;align-items:center;justify-content:center;gap:8px;margin:19px 0 0;color:var(--muted);font-size:12px;text-align:center}
-.follow-cta{width:min(100%,390px);margin:19px auto 0;padding:12px 15px;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 20px rgba(38,53,38,.06);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.follow-cta:hover{transform:translateY(-2px);border-color:#b9d8b9;box-shadow:0 10px 25px rgba(38,53,38,.1)}
-.instagram-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#f8c56a,#e95b78 52%,#8054b9);color:white;font-size:27px;font-weight:800}
-.follow-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-.follow-copy strong{font-size:13px;color:var(--green2)}
-.follow-copy small{font-size:10px;color:var(--muted)}
-.follow-arrow{font-size:20px;color:var(--green);font-weight:800}
-@media(max-width:650px){.follow-cta{margin-top:15px}.follow-copy strong{font-size:12px}.follow-copy small{font-size:9px}}
-.note strong{color:var(--green2)}
-footer{width:min(1120px,calc(100% - 38px));margin:0 auto;padding:17px 0 22px;border-top:1px solid #e5e1d6;display:flex;justify-content:space-between;gap:12px;color:#818b81;font-size:11px}
-footer strong{color:var(--green2)}
-.live-banner{display:none;margin-top:18px;padding:18px;text-align:center;border-radius:16px;background:var(--mint);color:var(--green2);font-weight:900;letter-spacing:1.5px}
-.is-live .live-banner{display:block}.is-live .count-area{border-color:#a8d3a9}.is-live .launch-chip{background:var(--mint);color:var(--green2)}
-@media(max-width:650px){
- .topbar{height:68px;padding:0 16px}.brand-mark{width:39px;height:39px;border-radius:12px}.brand strong{font-size:15px}.brand small{font-size:10px}.top-pill{font-size:10px;padding:8px 10px}
- main{width:calc(100% - 28px);padding:23px 0 30px}
- .hero{min-height:300px;padding:24px 21px 130px;border-radius:21px;align-items:flex-start}
- .hero:after{font-size:112px;right:7%;bottom:-22px}.hero:before{right:-90px;top:auto;bottom:-190px}
- .kicker{margin-top:19px}h1{font-size:clamp(35px,10vw,52px);letter-spacing:-1.9px}.hero p{font-size:13px;max-width:390px}
- .count-area{padding:18px 13px;border-radius:18px;margin-top:15px}.count-head{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:14px}.count-head h2{font-size:16px}
- .timer{gap:7px}.unit-card{padding:17px 3px 13px;border-radius:12px}.num{font-size:clamp(29px,9vw,42px);letter-spacing:-1.4px}.unit{font-size:8px;letter-spacing:.8px;margin-top:8px}
- .date-row{font-size:11px;margin-top:16px}.note{font-size:11px;line-height:1.5}
- footer{width:calc(100% - 28px);flex-direction:column;align-items:center;text-align:center;padding-bottom:17px}
+:root{
+ --green:#147a3d;--green2:#0c5f2e;--lime:#d9f36a;--cream:#f7f7ef;--paper:#fffefa;
+ --ink:#18241c;--muted:#6e7b70;--line:#e7eadd;--orange:#f3a15a;--shadow:0 18px 55px rgba(28,57,34,.09)
 }
-@media(max-width:350px){.top-pill{font-size:9px;padding:7px}.timer{gap:5px}.num{font-size:28px}}
-@media(prefers-reduced-motion:no-preference){.hero,.count-area{animation:arrive .65s ease both}.count-area{animation-delay:.1s}@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button{font:inherit}
+.site{overflow:hidden}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(18px,5vw,76px);background:#fffefaed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-logo{width:43px;height:43px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 7px 16px #147a3d30}
+.brand-copy strong{display:block;font-size:16px;letter-spacing:-.5px}
+.brand-copy small{display:block;color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;align-items:center;gap:27px}
+.nav a{text-decoration:none;font-size:12px;font-weight:750;color:#526056;transition:color .2s}
+.nav a:hover{color:var(--green)}
+.nav .follow-top{background:var(--green);color:#fff;padding:11px 17px;border-radius:999px;box-shadow:0 6px 14px #147a3d26}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:19px}
+main{width:min(1160px,calc(100% - 38px));margin:auto}
+.hero{position:relative;margin:27px auto 0;min-height:540px;border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#0c5f2e 0%,#147a3d 55%,#27884a 100%);color:white;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:clamp(30px,5.3vw,70px);box-shadow:0 24px 65px #0c5f2e26}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff1c;border-radius:50%;pointer-events:none}
+.hero:before{width:580px;height:580px;right:-90px;top:-235px}
+.hero:after{width:420px;height:420px;right:-10px;top:-155px}
+.hero-copy{position:relative;z-index:3;max-width:600px}
+.location-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ffffff36;background:#ffffff12;border-radius:99px;color:#e9f7dc;font-size:11px;font-weight:850;letter-spacing:1.2px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #d9f36a24}
+.eyebrow{margin:29px 0 12px;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+h1{font-size:clamp(43px,6.2vw,76px);line-height:.99;letter-spacing:-4px;margin:0;font-weight:900}
+h1 span{color:var(--lime)}
+.hero-desc{max-width:475px;color:#e0eee3;font-size:15px;line-height:1.8;margin:20px 0 25px}
+.hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:999px;padding:14px 20px;font-size:12px;font-weight:850;transition:transform .2s,box-shadow .2s}
+.primary-btn{background:var(--lime);color:#1b321d;box-shadow:0 8px 22px #071c0e35}
+.secondary-btn{border:1px solid #ffffff54;color:white;background:#ffffff10}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+.hero-art{position:relative;z-index:2;min-height:350px;display:grid;place-items:center}
+.orbit{position:absolute;width:min(100%,400px);aspect-ratio:1;border:1px solid #ffffff35;border-radius:50%;animation:spin 36s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--lime);box-shadow:0 0 25px #d9f36a80}
+.orbit:before{top:13%;left:19%}.orbit:after{bottom:15%;right:12%;background:#ffbd7b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.basket{position:relative;width:245px;height:235px;display:grid;place-items:center;filter:drop-shadow(0 25px 24px #05251045);animation:bob 4s ease-in-out infinite}
+.basket-body{position:absolute;bottom:15px;width:190px;height:142px;border-radius:22px 22px 45px 45px;background:linear-gradient(145deg,#f5f3dc,#d9e5c6);border:7px solid #fff9e9;transform:perspective(250px) rotateX(-5deg);display:grid;place-items:center}
+.basket-body:before{content:"";position:absolute;left:10px;right:10px;top:14px;height:9px;border-radius:10px;background:#bfd4a9}
+.basket-handle{position:absolute;bottom:122px;width:116px;height:98px;border:13px solid #e4edcf;border-bottom:0;border-radius:75px 75px 0 0}
+.basket-label{position:relative;z-index:2;background:var(--green);color:white;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:950;letter-spacing:.5px;box-shadow:0 5px 12px #0b522d35}
+.goods{position:absolute;z-index:3;font-size:55px;filter:drop-shadow(0 7px 5px #17361d38)}
+.g1{top:1px;left:35px;transform:rotate(-12deg)}.g2{top:-15px;left:100px;font-size:63px;transform:rotate(8deg)}.g3{top:9px;right:22px;font-size:57px;transform:rotate(13deg)}.g4{top:55px;right:0;font-size:43px;transform:rotate(8deg)}
+.float-tag{position:absolute;z-index:4;padding:10px 13px;border-radius:14px;background:#fff;color:var(--green2);font-size:11px;font-weight:900;box-shadow:0 10px 25px #062d1738;animation:bob 4.5s ease-in-out infinite}
+.tag-one{top:22px;right:0}.tag-two{bottom:28px;left:-4px;animation-delay:-1.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.ticker{margin:18px auto 0;overflow:hidden;border-radius:13px;background:#e8f0dd;border:1px solid #dfe9d5;padding:12px 0;color:var(--green2);font-size:11px;font-weight:900;letter-spacing:1.3px}
+.ticker-track{display:flex;width:max-content;gap:32px;animation:marquee 28s linear infinite}
+.ticker span{white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.count-section{margin:24px auto 0;padding:clamp(22px,4vw,38px);border-radius:25px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.section-kicker{color:var(--green);font-size:10px;font-weight:950;letter-spacing:2px;text-transform:uppercase}
+.count-title{font-size:clamp(24px,3vw,34px);letter-spacing:-1.3px;margin:9px 0 7px}
+.count-sub{font-size:13px;color:var(--muted);margin:0 0 23px}
+.timer{width:min(740px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.time-box{padding:20px 9px 17px;border-radius:17px;background:#f1f7e9;border:1px solid #e3edd8;position:relative;overflow:hidden}
+.time-box:nth-child(2){background:#fff4e8;border-color:#f4e6d5}.time-box:nth-child(3){background:#eff5fa;border-color:#e1eaf2}.time-box:nth-child(4){background:#fdf0eb;border-color:#f3e1d8}
+.time-num{display:block;font-size:clamp(34px,5.5vw,58px);font-weight:950;letter-spacing:-2px;line-height:1;color:var(--green2);font-variant-numeric:tabular-nums}
+.time-box:nth-child(2) .time-num{color:#bd702e}.time-box:nth-child(3) .time-num{color:#3f719d}.time-box:nth-child(4) .time-num{color:#cf704b}
+.time-label{display:block;margin-top:9px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:900;color:#7b877d}
+.launch-date{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#f5f7ef;border:1px solid var(--line);padding:10px 15px;border-radius:99px;color:#637064;font-size:12px;font-weight:750}
+.launch-date strong{color:var(--green2)}
+.live-message{display:none;margin:20px auto 0;padding:16px;border-radius:14px;background:#e4f5df;color:var(--green2);font-weight:950;letter-spacing:1px}
+.is-live .live-message{display:block}
+.fun-section{margin:68px auto 0;text-align:center}
+.fun-section h2,.about-section h2{font-size:clamp(27px,4vw,42px);letter-spacing:-1.7px;margin:10px 0}
+.fun-intro{color:var(--muted);font-size:14px;line-height:1.7;max-width:560px;margin:0 auto}
+.fun-card{margin:26px auto 0;max-width:800px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;text-align:left;padding:24px 27px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.fun-left{display:flex;align-items:center;gap:17px}
+.fun-icon{width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:#edf6e6;display:grid;place-items:center;font-size:29px}
+.fun-card h3{font-size:16px;margin:0 0 5px}.fun-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.surprise-btn{border:0;border-radius:999px;background:var(--green);color:white;padding:13px 18px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 7px 16px #147a3d25;transition:transform .2s}
+.surprise-btn:hover{transform:translateY(-3px)}
+.surprise-result{max-width:800px;margin:12px auto 0;min-height:0;color:var(--green2);font-size:13px;font-weight:800}
+.about-section{margin:78px auto 0}
+.about-heading{text-align:center;margin-bottom:30px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.about-card{padding:clamp(23px,3.5vw,36px);border:1px solid var(--line);border-radius:23px;background:#fffefa;box-shadow:var(--shadow)}
+.about-card.dark{background:linear-gradient(145deg,#113f27,#176c3c);color:white;border-color:#176c3c}
+.about-label{font-size:10px;font-weight:950;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}
+.dark .about-label{color:var(--lime)}
+.about-card h3{font-size:25px;letter-spacing:-1px;margin:11px 0}
+.about-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 14px}
+.dark p{color:#d5e7d9}
+.about-points{display:grid;gap:11px;margin:19px 0 0;padding:0;list-style:none}
+.about-points li{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.55;color:#536257}
+.dark .about-points li{color:#e4f0e6}
+.check{width:20px;height:20px;flex:0 0 20px;border-radius:7px;background:#e7f3e1;color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:950}
+.dark .check{background:#ffffff20;color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:21px}
+.stat{padding:13px 8px;border-radius:13px;background:#f3f7ed;text-align:center}
+.stat strong{display:block;color:var(--green2);font-size:19px;font-weight:950}
+.stat span{display:block;margin-top:3px;color:#738073;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.7px}
+.dark .stat{background:#ffffff13}.dark .stat strong{color:var(--lime)}.dark .stat span{color:#c9dfce}
+.company-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.company-links a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-radius:999px;padding:11px 14px;font-size:11px;font-weight:850;background:#edf5e8;color:var(--green2)}
+.dark .company-links a{background:#ffffff18;color:white;border:1px solid #ffffff20}
+.follow-section{margin:70px auto 0;padding:clamp(25px,4vw,42px);border-radius:25px;background:#eaf3df;border:1px solid #dce9d2;text-align:center}
+.follow-section h2{font-size:clamp(24px,3vw,34px);letter-spacing:-1.2px;margin:8px 0}
+.follow-section p{font-size:13px;color:#69766a;margin:0 auto 19px;line-height:1.65}
+.insta-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--green);color:white;padding:14px 20px;border-radius:999px;font-size:12px;font-weight:900;box-shadow:0 8px 18px #147a3d2c;transition:transform .2s}
+.insta-btn:hover{transform:translateY(-3px)}
+.insta-symbol{width:22px;height:22px;border:2px solid white;border-radius:7px;display:grid;place-items:center;font-size:15px;line-height:1}
+.footer{margin:65px auto 0;padding:26px 0 25px;border-top:1px solid #e3e7d9;display:flex;justify-content:space-between;gap:20px;color:#7b877d;font-size:11px}
+.footer strong{color:var(--green2)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}.footer a{text-decoration:none}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#183c27;color:#fff;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #071b0d33;transition:.3s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .topbar{height:68px;padding:0 16px}.brand-logo{width:39px;height:39px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:8px;letter-spacing:.8px}
+ .nav{display:none;position:absolute;top:67px;left:0;right:0;background:#fffefa;padding:16px 20px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}.nav.open{display:flex}.nav a{font-size:13px}.nav .follow-top{text-align:center}.menu-btn{display:block}
+ main{width:calc(100% - 26px)}
+ .hero{margin-top:14px;min-height:0;grid-template-columns:1fr;padding:29px 23px 15px;border-radius:23px}
+ .hero-copy{max-width:100%}.eyebrow{margin-top:21px}h1{font-size:clamp(43px,11vw,64px);letter-spacing:-2.8px}.hero-desc{font-size:13px;line-height:1.7;margin:16px 0 19px}
+ .hero-art{min-height:270px;margin-top:4px}.basket{transform:scale(.9)}.orbit{width:275px}.tag-one{right:5%}.tag-two{left:7%}
+ .count-section{margin-top:15px;padding:22px 13px;border-radius:19px}.count-title{font-size:25px}.count-sub{font-size:12px}.timer{gap:7px}.time-box{padding:17px 3px 13px;border-radius:12px}.time-num{font-size:clamp(29px,8.5vw,43px)}.time-label{font-size:8px;letter-spacing:.7px}
+ .launch-date{font-size:10px;padding:9px 11px}
+ .fun-section{margin-top:52px}.fun-card{grid-template-columns:1fr;padding:19px}.surprise-btn{width:100%}.fun-left{gap:12px}.fun-icon{width:49px;height:49px;flex-basis:49px}
+ .about-section{margin-top:55px}.about-grid{grid-template-columns:1fr}.about-card{padding:24px 21px}.about-card h3{font-size:23px}
+ .follow-section{margin-top:52px}.footer{margin-top:45px;flex-direction:column;align-items:center;text-align:center;gap:12px}
+}
+@media(max-width:350px){.time-num{font-size:26px}.timer{gap:5px}.hero-actions a{padding:12px 14px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="site" id="site">
 <header class="topbar">
- <div class="brand"><div class="brand-mark" aria-hidden="true">🛍️</div><div><strong>Pathri Home Delivery</strong><small>Bringing the market to your doorstep</small></div></div>
- <div class="top-pill"><span class="dot"></span><span id="status">Launching soon</span></div>
+ <a class="brand" href="#home" aria-label="Pathri Home Delivery home">
+  <span class="brand-logo">🛍️</span><span class="brand-copy"><strong>Pathri Home Delivery</strong><small>Your town. Your doorstep.</small></span>
+ </a>
+ <nav class="nav" id="nav">
+  <a href="#countdown">Launch Countdown</a><a href="#about">About Us</a><a href="#ayanix">Our Technology Partner</a>
+  <a class="follow-top" href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+ </nav>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
-<main>
- <div class="content">
-  <section class="hero">
-   <div class="hero-copy">
-    <div class="location">📍 PATHRI, MAHARASHTRA</div>
-    <div class="kicker">A new way to shop is arriving</div>
-    <h1>Your town's market,<br><span>at your doorstep.</span></h1>
-    <p>Food, groceries and everyday essentials — get ready to order from your local favourites and have them delivered right to your home.</p>
-   </div>
-  </section>
-  <section class="count-area" aria-label="Launch countdown">
-   <div class="count-head"><h2>We're getting ready to deliver!</h2><span class="launch-chip">🎉 New Year · New beginnings</span></div>
-   <div class="timer">
-    <div class="unit-card"><span class="num" id="days">00</span><span class="unit">Days</span></div>
-    <div class="unit-card"><span class="num" id="hours">00</span><span class="unit">Hours</span></div>
-    <div class="unit-card"><span class="num" id="minutes">00</span><span class="unit">Minutes</span></div>
-    <div class="unit-card"><span class="num" id="seconds">00</span><span class="unit">Seconds</span></div>
-   </div>
-   <div class="date-row"><span class="date-icon">📅</span><span>Official launch: <b>1 January 2027 · 12:00 AM IST</b></span></div>
-   <div class="live-banner">🎊 WE ARE LIVE! PATHRI, LET'S START SHOPPING.</div>
-  </section>
-  <div class="note">Made with care for <strong>Pathri</strong> <span>·</span> Your local market, delivered home.</div>
-  <a class="follow-cta" href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener noreferrer" aria-label="Follow Pathri Home Delivery on Instagram">
-   <span class="instagram-icon" aria-hidden="true">◎</span>
-   <span class="follow-copy"><strong>Follow us on Instagram</strong><small>Get launch updates · @pathrihomedelivery</small></span>
-   <span class="follow-arrow" aria-hidden="true">↗</span>
-  </a>
+
+<main id="home">
+<section class="hero">
+ <div class="hero-copy">
+  <div class="location-pill"><span class="pulse"></span> MADE FOR PATHRI, MAHARASHTRA</div>
+  <div class="eyebrow">A fresh way to shop is almost here</div>
+  <h1>Your market.<br><span>Your doorstep.</span></h1>
+  <p class="hero-desc">Your favourite local market is getting closer. Pathri Home Delivery is preparing to make everyday shopping feel simpler, more convenient and just a little more exciting.</p>
+  <div class="hero-actions">
+   <a class="primary-btn" href="#countdown">See launch countdown <span>↓</span></a>
+   <a class="secondary-btn" href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Follow our journey ↗</a>
+  </div>
  </div>
+ <div class="hero-art" aria-label="Illustration of a shopping basket filled with groceries">
+  <div class="orbit"></div>
+  <div class="float-tag tag-one">✦ LOCAL LOVE</div>
+  <div class="float-tag tag-two">FRESH START · 2027</div>
+  <div class="basket">
+   <span class="goods g1">🥬</span><span class="goods g2">🥖</span><span class="goods g3">🍊</span><span class="goods g4">🥛</span>
+   <div class="basket-handle"></div><div class="basket-body"><span class="basket-label">PATHRI PHD</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker" aria-label="Coming soon highlights"><div class="ticker-track">
+ <span>✦ LOCAL SHOPPING, MADE EASIER</span><span>✦ PATHRI, MAHARASHTRA</span><span>✦ A NEW YEAR, A NEW EXPERIENCE</span><span>✦ YOUR MARKET, YOUR DOORSTEP</span><span>✦ LOCAL SHOPPING, MADE EASIER</span><span>✦ PATHRI, MAHARASHTRA</span><span>✦ A NEW YEAR, A NEW EXPERIENCE</span><span>✦ YOUR MARKET, YOUR DOORSTEP</span>
+</div></div>
+
+<section class="count-section" id="countdown">
+ <div class="section-kicker">SAVE THE DATE · 01.01.2027</div>
+ <h2 class="count-title">The big day is getting closer!</h2>
+ <p class="count-sub">A brand-new shopping experience for Pathri begins in…</p>
+ <div class="timer">
+  <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+  <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+  <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Minutes</span></div>
+  <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Seconds</span></div>
+ </div>
+ <div class="launch-date">📅 <span>Launching <strong>1 January 2027 · 12:00 AM IST</strong></span></div>
+ <div class="live-message">🎉 WE'RE LIVE! WELCOME TO PATHRI HOME DELIVERY.</div>
+</section>
+
+<section class="fun-section">
+ <div class="section-kicker">A LITTLE SOMETHING WHILE YOU WAIT</div>
+ <h2>Waiting can be fun too.</h2>
+ <p class="fun-intro">Tap the button and uncover a little launch-day cheer. Come back for another surprise whenever you like!</p>
+ <div class="fun-card">
+  <div class="fun-left"><div class="fun-icon" id="funIcon">🎁</div><div><h3 id="funTitle">Your Pathri surprise is waiting</h3><p id="funText">One tap. One little smile. Let's make the countdown more fun.</p></div></div>
+  <button class="surprise-btn" id="surpriseBtn">REVEAL A SURPRISE ✨</button>
+ </div>
+ <div class="surprise-result" id="surpriseResult" aria-live="polite"></div>
+</section>
+
+<section class="about-section" id="about">
+ <div class="about-heading"><div class="section-kicker">GET TO KNOW US</div><h2>Closer to your everyday needs.</h2><p class="fun-intro">A local idea with a simple purpose: make getting what you need feel easier.</p></div>
+ <div class="about-grid">
+  <article class="about-card">
+   <div class="about-label">01 / Pathri Home Delivery</div>
+   <h3>Built around your neighbourhood.</h3>
+   <p>Pathri Home Delivery is a local home-delivery initiative for Pathri, Maharashtra. Our idea is to bring the convenience of local shopping closer to people — helping customers discover an easier way to get everyday items delivered to their doorstep.</p>
+   <p>We believe local convenience should feel simple, friendly and accessible. We are preparing the experience with our town and its everyday needs in mind.</p>
+   <ul class="about-points">
+    <li><span class="check">✓</span><span><strong>Local focus:</strong> made for the people and neighbourhoods of Pathri.</span></li>
+    <li><span class="check">✓</span><span><strong>Everyday convenience:</strong> a home-delivery experience designed around daily needs.</span></li>
+    <li><span class="check">✓</span><span><strong>One simple promise:</strong> bringing the market closer to your doorstep.</span></li>
+   </ul>
+   <div class="stats">
+    <div class="stat"><strong>LOCAL</strong><span>Pathri first</span></div>
+    <div class="stat"><strong>2027</strong><span>Launch year</span></div>
+    <div class="stat"><strong>24/7</strong><span>Online access*</span></div>
+   </div>
+   <p style="font-size:10px;margin-top:12px">*Website access; order and delivery availability will depend on the service's operating hours.</p>
+  </article>
+
+  <article class="about-card dark" id="ayanix">
+   <div class="about-label">02 / Built with Ayanix Tech</div>
+   <h3>Technology behind the experience.</h3>
+   <p>Pathri Home Delivery's digital experience is supported by Ayanix Tech, a government-registered technology company based in Maharashtra, India. Ayanix Tech builds practical software products and digital solutions designed to solve real business problems.</p>
+   <p>Its work spans web and mobile applications, ERP systems, POS solutions, SaaS platforms, business automation and AI-powered tools.</p>
+   <ul class="about-points">
+    <li><span class="check">✓</span><span><strong>Founded:</strong> 15 February 2026 · Maharashtra, India.</span></li>
+    <li><span class="check">✓</span><span><strong>MSME:</strong> UDYAM-MH-25-0049639.</span></li>
+    <li><span class="check">✓</span><span><strong>Shop Act:</strong> Maharashtra registration 2642000321169093.</span></li>
+    <li><span class="check">✓</span><span><strong>Founder & CEO:</strong> Ayan Sajed Ansari.</span></li>
+   </ul>
+   <div class="stats">
+    <div class="stat"><strong>18</strong><span>Team members</span></div>
+    <div class="stat"><strong>32+</strong><span>Projects live*</span></div>
+    <div class="stat"><strong>5.0</strong><span>Average rating*</span></div>
+   </div>
+   <p style="font-size:10px;margin-top:12px">*Company website figures; see Ayanix Tech for current details.</p>
+   <div class="company-links">
+    <a href="https://www.ayanixtech.com/" target="_blank" rel="noopener">Ayanix Tech website ↗</a>
+    <a href="https://ceo.ayanixtech.com/" target="_blank" rel="noopener">Meet the founder ↗</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="follow-section">
+ <div class="section-kicker">DON'T MISS THE BIG DAY</div>
+ <h2>Be part of our launch story.</h2>
+ <p>Follow Pathri Home Delivery on Instagram for launch announcements, updates and a first look at what's coming.</p>
+ <a class="insta-btn" href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener"><span class="insta-symbol">◎</span> FOLLOW @PATHRIHOMEDELIVERY <span>↗</span></a>
+</section>
+
+<footer class="footer">
+ <div>© 2027 <strong>Pathri Home Delivery</strong> · Pathri, Maharashtra – 431506</div>
+ <div class="footer-links"><a href="#about">About</a><a href="https://www.ayanixtech.com/" target="_blank" rel="noopener">Ayanix Tech</a><a href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</footer>
 </main>
-<footer><span>© 2027 <strong>Pathri Home Delivery</strong></span><span>Pathri, Maharashtra · 431506</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite">A little Pathri cheer for you! ✨</div>
 </div>
 <script>
 const launchAt = new Date("2027-01-01T00:00:00+05:30").getTime();
-const app = document.getElementById("app");
-const parts = {
- days: document.getElementById("days"),
- hours: document.getElementById("hours"),
- minutes: document.getElementById("minutes"),
- seconds: document.getElementById("seconds")
+const site = document.getElementById("site");
+const clock = {
+ days:document.getElementById("days"),
+ hours:document.getElementById("hours"),
+ minutes:document.getElementById("minutes"),
+ seconds:document.getElementById("seconds")
 };
-let timer;
+let countdownTimer;
 function updateCountdown(){
  const diff = launchAt - Date.now();
  if(diff <= 0){
-  Object.values(parts).forEach(el => el.textContent = "00");
-  app.classList.add("is-live");
-  document.getElementById("status").textContent = "Now live";
-  document.querySelector(".kicker").textContent = "The wait is over!";
-  document.querySelector("h1").innerHTML = 'Pathri, we are<br><span>ready to deliver.</span>';
-  document.querySelector(".hero p").textContent = "Pathri Home Delivery is now live. Your local market is just a doorstep away.";
-  clearInterval(timer);
+  Object.values(clock).forEach(el=>el.textContent="00");
+  site.classList.add("is-live");
+  document.querySelector(".count-title").textContent="The wait is over. We're live!";
+  document.querySelector(".count-sub").textContent="Pathri Home Delivery has officially launched.";
+  clearInterval(countdownTimer);
   return;
  }
- const values = {
-  days: Math.floor(diff / 86400000),
-  hours: Math.floor(diff % 86400000 / 3600000),
-  minutes: Math.floor(diff % 3600000 / 60000),
-  seconds: Math.floor(diff % 60000 / 1000)
+ const vals={
+  days:Math.floor(diff/86400000),
+  hours:Math.floor(diff%86400000/3600000),
+  minutes:Math.floor(diff%3600000/60000),
+  seconds:Math.floor(diff%60000/1000)
  };
- Object.keys(values).forEach(key => parts[key].textContent = String(values[key]).padStart(2,"0"));
+ Object.keys(vals).forEach(k=>clock[k].textContent=String(vals[k]).padStart(2,"0"));
 }
 updateCountdown();
-timer = setInterval(updateCountdown,1000);
+countdownTimer=setInterval(updateCountdown,1000);
+
+const surprises=[
+ {icon:"🥬",title:"A little freshness is on its way!",text:"Here's to everyday essentials and a fresher, easier shopping routine."},
+ {icon:"🏡",title:"Pathri, this one's for you!",text:"A local idea, made with our town in mind. Thanks for being part of the journey."},
+ {icon:"🎊",title:"New year. New convenience.",text:"Let's welcome 2027 with a fresh start and a doorstep-ready experience."},
+ {icon:"🛍️",title:"Your market is getting closer.",text:"The countdown is ticking. Keep following us so you don't miss launch updates."},
+ {icon:"💚",title:"Local love, delivered.",text:"Every great journey begins with a neighbourhood. We're excited to begin ours in Pathri."},
+ {icon:"✨",title:"You're officially on the launch journey!",text:"Share the launch page with a friend and get them excited too."}
+];
+let last=-1;
+document.getElementById("surpriseBtn").addEventListener("click",()=>{
+ let n;
+ do{n=Math.floor(Math.random()*surprises.length)}while(n===last);
+ last=n;
+ const item=surprises[n];
+ document.getElementById("funIcon").textContent=item.icon;
+ document.getElementById("funTitle").textContent=item.title;
+ document.getElementById("funText").textContent=item.text;
+ const result=document.getElementById("surpriseResult");
+ result.textContent="✦ Surprise unlocked — thanks for waiting with us!";
+ result.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:350});
+});
+
+const menu=document.getElementById("nav"),menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>{
+ const open=menu.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",String(open));
+ menuBtn.textContent=open?"✕":"☰";
+});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ menu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰";
+}));
 </script>
 </body>
 </html>
