@@ -95,6 +95,18 @@ body .card a.btn{background:#d6246e}
 body #form .go{background:#e8590c;box-shadow:0 5px 0 #9c3a05}
 body #play{background:#1565d8;box-shadow:0 5px 0 #0c3f8a}
 </style>
+<style>
+body #field button{top:0;line-height:1;will-change:transform}
+#field i{position:absolute;bottom:10px;font-style:normal;font-size:28px;pointer-events:none}
+#score{display:inline-block;background:#f1f7e9;border:1px solid #dce9d2;border-radius:99px;padding:10px 18px}
+#ranking{max-width:620px;margin-left:auto;margin-right:auto}
+body #ranking h2{margin:0}
+#board{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:left}
+body #board li{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;background:#f7f9f2;border:1px solid var(--line)}
+body #board li.me{background:#e4f5df;border-color:var(--g)}
+#board .rk{text-align:center;font-weight:900;font-size:18px}#board .nm{font-weight:700;min-width:0}
+#board .sc{background:var(--g);color:#fff;border-radius:99px;padding:4px 12px;font-weight:900;font-variant-numeric:tabular-nums}
+</style>
 </head><body><div class="site" id="site">
 <header class="topbar"><a class="brand" href="#home">🛍️<span><strong>Pathri Home Delivery</strong><small>Your town. Your doorstep.</small></span></a>
 <nav class="nav" id="nav"><a href="#countdown">Launch Countdown</a><a href="#about">About Us</a><a href="#ayanix">Our Technology Partner</a><a href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Instagram ↗</a></nav>
@@ -339,31 +351,50 @@ if(me)fill();else{
 }
 
 // game + ranking
-q("#game").insertAdjacentHTML("beforeend",`<p id="myrank"></p><h3>${T("board")}</h3><ol id="board" style="text-align:left;max-width:320px;margin:auto"></ol>`);
-const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.map(r=>{const li=document.createElement("li");li.textContent=`${r.name} — ${r.score}`;return li}))}).catch(()=>{});
+q("#game").insertAdjacentHTML("afterend",`<section class="card" id="ranking"><h2>${T("board")}</h2><p id="myrank"></p><ol id="board"></ol></section>`);
+const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.map((r,i)=>{const li=document.createElement("li");if(r.name===me)li.className="me";[["rk",["🥇","🥈","🥉"][i]||i+1],["nm",r.name],["sc",r.score]].forEach(([c,v])=>{const s=document.createElement("span");s.className=c;s.textContent=v;li.append(s)});return li}))}).catch(()=>{});
 top();q("#score").textContent=T("score")+0;
 q("#play").onclick=()=>{
- const f=q("#field"),play=q("#play");let score=0,miss=0,on=true;const show=()=>q("#score").textContent=T("score")+score+" · ❌ "+miss+"/3";play.disabled=true;
- const end=why=>{if(!on)return;on=false;clearTimeout(timer);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सामान छूट गए","3 वस्तू सुटल्या","You missed 3 items","3 saaman chhoot gaye"])[LI[LANG]];
+ const f=q("#field"),play=q("#play");let score=0,miss=0,on=true;const show=()=>q("#score").textContent=T("score")+score+"   "+"❤️".repeat(3-miss)+"🖤".repeat(miss);play.disabled=true;
+ const end=why=>{if(!on)return;on=false;cancelAnimationFrame(raf);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सामान छूट गए","3 वस्तू सुटल्या","You missed 3 items","3 saaman chhoot gaye"])[LI[LANG]];
   rpc("submit_score",{p_player:player,p_name:me,p_score:score}).then(r=>{if(r)q("#myrank").textContent=T("rank")+"#"+r;top()}).catch(()=>{})};
- let timer;f.style.touchAction="none";f.style.userSelect="none";
- const spawn=()=>{
-  if(!on)return;
+ let raf=0,last=0,wait=0;f.style.touchAction="none";f.style.userSelect="none";f.replaceChildren();
+ f.scrollIntoView({block:"center",behavior:"instant"});
+ const add=()=>{
   const bad=Math.random()<.2,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
-  b.textContent=list[Math.random()*list.length|0];b.dataset.bad=bad?1:"";b.style.left=Math.random()*78+"%";b.style.top="-70px";f.append(b);
-  b.animate([{top:"-70px"},{top:f.clientHeight+"px"}],Math.max(1800,3600-score*25)).onfinish=()=>{if(!on||!b.isConnected)return;b.remove();if(!bad){miss++;show();if(miss>=3)end("miss")}};
-  timer=setTimeout(spawn,Math.max(550,1000-score*8));
+  b.type="button";b.textContent=list[Math.random()*list.length|0];b.dataset.bad=bad?1:"";b.y=0;b.style.left=Math.random()*78+"%";f.append(b);
  };
- // ungli thodi paas lage to bhi sabzi pakdi jaye
+ const loop=t=>{
+  if(!on)return;
+  // phone atke to bhi saaman ek dum se neeche nahi koodta
+  const dt=last?Math.min(t-last,40):16;last=t;
+  const r=f.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
+  if(seen>r.height*.85&&!document.hidden){ // box poora na dikhe to game ruka rahe
+   wait-=dt;if(wait<=0){add();wait=Math.max(600,1100-score*8)}
+   const max=f.clientHeight-64,speed=max/Math.max(1800,3600-score*25);
+   for(const b of [...f.querySelectorAll("button")]){
+    b.y+=speed*dt;b.style.transform=`translateY(${Math.min(b.y,max)}px)`;
+    if(b.y>=max){
+     b.remove();
+     if(!b.dataset.bad){
+      miss++;show();
+      const x=document.createElement("i");x.textContent="❌"+b.textContent;x.style.left=b.style.left;f.append(x);setTimeout(()=>x.remove(),900);
+      if(miss>=3)return end("miss");
+     }
+    }
+   }
+  }
+  raf=requestAnimationFrame(loop);
+ };
  f.onpointerdown=e=>{
   if(!on)return;e.preventDefault();
-  let hit=null,best=55;
-  for(const b of f.children){const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)+(b.dataset.bad?20:0);if(d<best){best=d;hit=b}}
+  let hit=null,best=60;
+  for(const b of f.querySelectorAll("button")){const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)+(b.dataset.bad?20:0);if(d<best){best=d;hit=b}}
   if(!hit)return;
   if(hit.dataset.bad)return end("bad");
   score++;hit.remove();show();
  };
- show();spawn();
+ show();raf=requestAnimationFrame(loop);
 };
 })();
 </script>
