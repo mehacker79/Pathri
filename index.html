@@ -344,15 +344,26 @@ const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.
 top();q("#score").textContent=T("score")+0;
 q("#play").onclick=()=>{
  const f=q("#field"),play=q("#play");let score=0,miss=0,on=true;const show=()=>q("#score").textContent=T("score")+score+" · ❌ "+miss+"/3";play.disabled=true;
- const end=why=>{if(!on)return;on=false;clearInterval(timer);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सामान छूट गए","3 वस्तू सुटल्या","You missed 3 items","3 saaman chhoot gaye"])[LI[LANG]];
+ const end=why=>{if(!on)return;on=false;clearTimeout(timer);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सामान छूट गए","3 वस्तू सुटल्या","You missed 3 items","3 saaman chhoot gaye"])[LI[LANG]];
   rpc("submit_score",{p_player:player,p_name:me,p_score:score}).then(r=>{if(r)q("#myrank").textContent=T("rank")+"#"+r;top()}).catch(()=>{})};
- const timer=setInterval(()=>{
-  const bad=Math.random()<.3,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
-  b.textContent=list[Math.random()*list.length|0];b.style.left=Math.random()*82+"%";f.append(b);
-  b.animate([{top:"-60px"},{top:"310px"}],Math.max(1400,2600-score*20)).onfinish=()=>{if(!on||!b.isConnected)return;b.remove();if(!bad){miss++;show();if(miss>=3)end("miss")}};
-  b.onpointerdown=()=>{if(bad)return end("bad");score++;b.remove();show()};
- },500);
- show();
+ let timer;f.style.touchAction="none";f.style.userSelect="none";
+ const spawn=()=>{
+  if(!on)return;
+  const bad=Math.random()<.2,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
+  b.textContent=list[Math.random()*list.length|0];b.dataset.bad=bad?1:"";b.style.left=Math.random()*78+"%";b.style.top="-70px";f.append(b);
+  b.animate([{top:"-70px"},{top:f.clientHeight+"px"}],Math.max(1800,3600-score*25)).onfinish=()=>{if(!on||!b.isConnected)return;b.remove();if(!bad){miss++;show();if(miss>=3)end("miss")}};
+  timer=setTimeout(spawn,Math.max(550,1000-score*8));
+ };
+ // ungli thodi paas lage to bhi sabzi pakdi jaye
+ f.onpointerdown=e=>{
+  if(!on)return;e.preventDefault();
+  let hit=null,best=55;
+  for(const b of f.children){const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)+(b.dataset.bad?20:0);if(d<best){best=d;hit=b}}
+  if(!hit)return;
+  if(hit.dataset.bad)return end("bad");
+  score++;hit.remove();show();
+ };
+ show();spawn();
 };
 })();
 </script>
