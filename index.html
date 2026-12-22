@@ -107,6 +107,7 @@ body #board li.me{background:#e4f5df;border-color:var(--g)}
 #board .rk{text-align:center;font-weight:900;font-size:18px}#board .nm{font-weight:700;min-width:0}
 #board .sc{background:var(--g);color:#fff;border-radius:99px;padding:4px 12px;font-weight:900;font-variant-numeric:tabular-nums}
 </style>
+<style>body #field{height:clamp(260px,64vh,560px)}</style>
 </head><body><div class="site" id="site">
 <header class="topbar"><a class="brand" href="#home">🛍️<span><strong>Pathri Home Delivery</strong><small>Your town. Your doorstep.</small></span></a>
 <nav class="nav" id="nav"><a href="#countdown">Launch Countdown</a><a href="#about">About Us</a><a href="#ayanix">Our Technology Partner</a><a href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Instagram ↗</a></nav>
@@ -175,7 +176,7 @@ send:["नीचे बटन दबाकर WhatsApp संदेश भेज
 wabtn:["WhatsApp पर भेजें","WhatsApp वर पाठवा","Send on WhatsApp","WhatsApp par bhejein"],
 err:["नहीं हो पाया। जानकारी और इंटरनेट जाँचकर दोबारा कोशिश करें।","झाले नाही. माहिती व इंटरनेट तपासून पुन्हा प्रयत्न करा.","That didn't work. Check details and internet, then retry.","Nahi ho paya. Details aur internet check karke dobara try karein."],
 gh:["सब्ज़ी पकड़ो गेम 🥕","भाजी पकडा गेम 🥕","Catch the veggies 🥕","Sabzi pakdo game 🥕"],
-gp:["3 सामान छूटे या 💣 👟 🧱 छुआ तो गेम ख़त्म!","3 वस्तू सुटल्या किंवा 💣 👟 🧱 ला हात लावला तर गेम संपला!","Miss 3 items or touch 💣 👟 🧱 and it's game over!","3 saaman chhoote ya 💣 👟 🧱 chhua to game over!"],
+gp:["3 सब्ज़ी छूटी या 💣 👟 🧱 छुआ तो गेम ख़त्म!","3 भाज्या सुटल्या किंवा 💣 👟 🧱 ला हात लावला तर गेम संपला!","Miss 3 veggies or touch 💣 👟 🧱 and it's game over!","3 sabzi chhooti ya 💣 👟 🧱 chhua to game over!"],
 play:["गेम शुरू करें","गेम सुरू करा","Start game","Game shuru karein"],
 score:["स्कोर: ","स्कोअर: ","Score: ","Score: "],
 over:["गेम ख़त्म! स्कोर: ","गेम संपला! स्कोअर: ","Game over! Score: ","Game over! Score: "],
@@ -356,12 +357,12 @@ const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.
 top();q("#score").textContent=T("score")+0;
 q("#play").onclick=()=>{
  const f=q("#field"),play=q("#play");let score=0,miss=0,on=true;const show=()=>q("#score").textContent=T("score")+score+"   "+"❤️".repeat(3-miss)+"🖤".repeat(miss);play.disabled=true;
- const end=why=>{if(!on)return;on=false;cancelAnimationFrame(raf);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सामान छूट गए","3 वस्तू सुटल्या","You missed 3 items","3 saaman chhoot gaye"])[LI[LANG]];
+ const end=why=>{if(!on)return;on=false;sfx("over");cancelAnimationFrame(raf);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score+" — "+(why==="bad"?["आपने गलत चीज़ छू ली","तुम्ही चुकीच्या वस्तूला हात लावला","You touched a wrong item","Aapne galat cheez chhu li"]:["3 सब्ज़ी छूट गईं","3 भाज्या सुटल्या","You missed 3 veggies","3 sabzi chhoot gayi"])[LI[LANG]];
   rpc("submit_score",{p_player:player,p_name:me,p_score:score}).then(r=>{if(r)q("#myrank").textContent=T("rank")+"#"+r;top()}).catch(()=>{})};
  let raf=0,last=0,wait=0;f.style.touchAction="none";f.style.userSelect="none";f.replaceChildren();
  f.scrollIntoView({block:"center",behavior:"instant"});
  const add=()=>{
-  const bad=Math.random()<.2,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
+  const bad=Math.random()<.2,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🥔","🧅","🍆","🥒","🌽"],b=document.createElement("button");
   b.type="button";b.textContent=list[Math.random()*list.length|0];b.dataset.bad=bad?1:"";b.y=0;b.style.left=Math.random()*78+"%";f.append(b);
  };
  const loop=t=>{
@@ -370,14 +371,14 @@ q("#play").onclick=()=>{
   const dt=last?Math.min(t-last,40):16;last=t;
   const r=f.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
   if(seen>r.height*.85&&!document.hidden){ // box poora na dikhe to game ruka rahe
-   wait-=dt;if(wait<=0){add();wait=Math.max(600,1100-score*8)}
-   const max=f.clientHeight-64,speed=max/Math.max(1800,3600-score*25);
+   wait-=dt;if(wait<=0){add();wait=Math.max(420,1100-score*14)}
+   const max=f.clientHeight-64,speed=max/Math.max(1100,3600-score*45);
    for(const b of [...f.querySelectorAll("button")]){
     b.y+=speed*dt;b.style.transform=`translateY(${Math.min(b.y,max)}px)`;
     if(b.y>=max){
      b.remove();
      if(!b.dataset.bad){
-      miss++;show();
+      miss++;show();sfx("miss");
       const x=document.createElement("i");x.textContent="❌"+b.textContent;x.style.left=b.style.left;f.append(x);setTimeout(()=>x.remove(),900);
       if(miss>=3)return end("miss");
      }
@@ -392,10 +393,32 @@ q("#play").onclick=()=>{
   for(const b of f.querySelectorAll("button")){const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)+(b.dataset.bad?20:0);if(d<best){best=d;hit=b}}
   if(!hit)return;
   if(hit.dataset.bad)return end("bad");
-  score++;hit.remove();show();
+  score++;hit.remove();show();sfx(score%10?"tap":"level");
  };
- show();raf=requestAnimationFrame(loop);
+ show();sfx("start");raf=requestAnimationFrame(loop);
 };
+})();
+</script>
+<script>
+// sound: koi audio file nahi, browser khud banata hai
+(function(){
+let ac,off=false;try{off=localStorage.getItem("mute")==="1"}catch(e){}
+const notes={tap:[880],level:[660,880,1320],start:[440,660,880],miss:[200,150],over:[392,294,196],click:[520]};
+window.sfx=k=>{
+ if(off)return;
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  notes[k].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;
+   o.type=k==="miss"||k==="over"?"sawtooth":"triangle";o.frequency.value=f;
+   g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)});
+ }catch(e){}
+};
+const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Sound");
+b.style.cssText="position:fixed;right:14px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid #dce9d2;background:#fff;font-size:20px;box-shadow:0 6px 16px #0003;cursor:pointer";
+const paint=()=>b.textContent=off?"🔇":"🔊";paint();document.body.append(b);
+b.onclick=()=>{off=!off;try{localStorage.setItem("mute",off?"1":"0")}catch(e){}paint();sfx("click")};
+document.addEventListener("click",e=>{const t=e.target.closest("#surprise,.hero-actions a,#share,#form .go");if(t)sfx("click")});
 })();
 </script>
 </body></html>
