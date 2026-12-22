@@ -31,7 +31,51 @@ h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-2px;margin:18px 
 footer{margin-top:45px;border-top:1px solid var(--line);padding:24px 0;text-align:center;font-size:12px;color:var(--muted)}
 @media(max-width:760px){.menu-btn{display:block}.nav{display:none;position:absolute;top:71px;left:0;right:0;background:#fffefa;padding:20px;flex-direction:column}.nav.open{display:flex}.hero,.grid{grid-template-columns:1fr}.hero-art{height:290px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><div class="site" id="site">
+.hero{padding:22px;margin-top:12px}.hero h1{font-size:clamp(30px,8vw,56px);margin:12px 0}.hero p{font-size:14px;line-height:1.55;margin:0 0 14px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:460px}.hero-actions a{text-align:center;padding:12px 8px;font-size:12px}
+.hero-art{height:200px}.basket{zoom:.65}.orbit{width:190px}
+#lang{margin-left:auto;margin-right:8px;padding:7px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px}
+</style><style>
+html,body{overflow-x:hidden}img{max-width:100%}
+.topbar{gap:8px}.brand{min-width:0}#nav a{white-space:nowrap}
+body #game h2,body .card h2{font-size:clamp(21px,3.5vw,34px)}
+body #offer>*,body .grid>*,body .hero>*{min-width:0}
+body #offer,body #game{width:100%;overflow-wrap:break-word}
+body dialog{width:min(440px,92vw);max-height:88vh;overflow:auto}
+#board li{overflow-wrap:anywhere;padding:4px 0}
+@media(max-width:1000px){
+ .menu-btn{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fffefa;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+ .nav.open{display:flex}
+}
+@media(min-width:1001px){
+ #lang{margin:0}
+ .hero{grid-template-columns:1.1fr .9fr;padding:48px 60px}
+ .hero h1{font-size:64px}.hero p{font-size:15px}
+ .hero-art{height:320px}.basket{zoom:1}.orbit{width:310px}
+}
+@media(min-width:601px) and (max-width:1000px){
+ .hero{grid-template-columns:1.2fr .8fr;padding:30px}
+ body #offer{grid-template-columns:1fr}
+ body #form,body .ticket{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:600px){
+ main{width:calc(100% - 20px)}
+ .hero,.grid,body #offer{grid-template-columns:1fr}
+ .hero{padding:20px 16px}.hero-art{height:170px}
+ body #offer,body #game{padding:18px 14px;margin-top:24px}
+ body #form{padding:16px}
+ body .ticket b{font-size:40px}
+ #field{height:340px}
+}
+@media(max-width:400px){
+ .topbar{padding:0 10px}.brand{font-size:18px;gap:6px}.brand strong{font-size:12px}.brand small{display:none}
+ #lang{max-width:105px;font-size:12px;padding:6px 2px}
+ .hero-actions a{font-size:11px;padding:11px 6px}
+ .time-box b{font-size:28px}.time-box small{font-size:8px}
+}
+</style>
+</head><body><div class="site" id="site">
 <header class="topbar"><a class="brand" href="#home">🛍️<span><strong>Pathri Home Delivery</strong><small>Your town. Your doorstep.</small></span></a>
 <nav class="nav" id="nav"><a href="#countdown">Launch Countdown</a><a href="#about">About Us</a><a href="#ayanix">Our Technology Partner</a><a href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Instagram ↗</a></nav>
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></header>
@@ -57,12 +101,58 @@ footer{margin-top:45px;border-top:1px solid var(--line);padding:24px 0;text-alig
 </main></div>
 <script>
 const el=id=>document.getElementById(id),end=new Date("2027-01-01T00:00:00+05:30").getTime();
-function tick(){const t=Math.max(0,end-Date.now());[["d",t/864e5],["h",t/36e5%24],["m",t/6e4%60],["s",t/1e3%60]].forEach(([i,v])=>el(i).textContent=String(Math.floor(v)).padStart(2,"0"));if(!t)el("ctitle").textContent="🎉 We're live!"}
+function tick(){const t=Math.max(0,end-Date.now());[["d",t/864e5],["h",t/36e5%24],["m",t/6e4%60],["s",t/1e3%60]].forEach(([i,v])=>el(i).textContent=String(Math.floor(v)).padStart(2,"0"));if(!t)el("ctitle").textContent=T("live")}
 tick();setInterval(tick,1000);
 const fun=[["🥬 A little freshness is on its way!","Here's to a fresher, easier shopping routine."],["🏡 Pathri, this one's for you!","A local idea, made with our town in mind."],["🎊 New year. New convenience.","Let's welcome 2027 with a fresh start."],["💚 Local love, delivered.","Share this page with a friend."]];let n=0;
 el("surprise").onclick=()=>{const[a,b]=fun[n++%fun.length];el("ft").textContent=a;el("fx").textContent=b};
 el("menuBtn").onclick=()=>el("nav").classList.toggle("open");
 el("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>el("nav").classList.remove("open"));
+</script>
+<script>
+const LI={hi:0,mr:1,en:2,hl:3};let LANG="hi";try{const x=localStorage.getItem("lang");if(x in LI)LANG=x}catch(e){}
+const S={
+about:["हमारे बारे में","आमच्याबद्दल","About us","Humare baare me"],
+count:["लॉन्च काउंटडाउन","लॉन्च काउंटडाउन","Launch countdown","Launch countdown"],
+book:["50% छूट वाली सीट बुक करें","50% सूट असलेली सीट बुक करा","Book your 50% off seat","50% off seat book karein"],
+made:["📍 पाथरी, महाराष्ट्र के लिए","📍 पाथरी, महाराष्ट्रासाठी","📍 Made for Pathri, Maharashtra","📍 Pathri, Maharashtra ke liye"],
+h1:["आपका बाज़ार।<br><span>आपके दरवाज़े पर।</span>","तुमचा बाजार।<br><span>तुमच्या दारात।</span>","Your market.<br><span>Your doorstep.</span>","Aapka bazaar.<br><span>Aapke darwaze par.</span>"],
+desc:["पाथरी होम डिलीवरी रोज़ की खरीदारी आसान बनाने आ रही है।","पाथरी होम डिलिव्हरी रोजची खरेदी सोपी करण्यासाठी येत आहे.","Pathri Home Delivery is coming to make daily shopping easier.","Pathri Home Delivery roz ki shopping aasaan banane aa rahi hai."],
+big:["बड़ा दिन पास आ रहा है!","मोठा दिवस जवळ येत आहे!","The big day is getting closer!","Bada din paas aa raha hai!"],
+live:["🎉 हम शुरू हो गए!","🎉 आम्ही सुरू झालो!","🎉 We're live!","🎉 Hum shuru ho gaye!"],
+launch:["📅 लॉन्च: <strong>1 जनवरी 2027, रात 12:00</strong>","📅 लॉन्च: <strong>1 जानेवारी 2027, रात्री 12:00</strong>","📅 Launching <strong>1 January 2027, 12:00 AM</strong>","📅 Launch: <strong>1 January 2027, raat 12:00</strong>"],
+gift:["🎁 आपका सरप्राइज़ तैयार है","🎁 तुमचे सरप्राइज तयार आहे","🎁 Your surprise is waiting","🎁 Aapka surprise ready hai"],
+tap:["एक टैप, एक मुस्कान।","एक टॅप, एक हसू.","One tap, one smile.","Ek tap, ek smile."],
+reveal:["सरप्राइज़ देखें ✨","सरप्राइज पहा ✨","Reveal a surprise ✨","Surprise dekhein ✨"],
+fun:["💚 अपना बाज़ार, अपने घर।|🎊 नया साल, नई सुविधा।|🏡 पाथरी, ये आपके लिए है।","💚 आपला बाजार, आपल्या घरी.|🎊 नवीन वर्ष, नवी सोय.|🏡 पाथरी, हे तुमच्यासाठी.","💚 Local love, delivered.|🎊 New year, new convenience.|🏡 Pathri, this is for you.","💚 Apna bazaar, apne ghar.|🎊 Naya saal, nayi suvidha.|🏡 Pathri, ye aapke liye."],
+a1:["आपके मोहल्ले के लिए","तुमच्या परिसरासाठी","Built around your neighbourhood","Aapke mohalle ke liye"],
+a2:["पाथरी होम डिलीवरी, पाथरी की लोकल होम डिलीवरी सेवा है। रोज़ का सामान आपके घर तक।","पाथरी होम डिलिव्हरी ही पाथरीची स्थानिक सेवा आहे. रोजचे सामान तुमच्या घरापर्यंत.","A local home-delivery service for Pathri. Everyday items at your door.","Pathri ki local home delivery service. Roz ka saaman aapke ghar tak."],
+t1:["तकनीकी साथी: Ayanix Tech","तंत्रज्ञान भागीदार: Ayanix Tech","Technology partner: Ayanix Tech","Technology partner: Ayanix Tech"],
+t2:["महाराष्ट्र की सरकारी पंजीकृत टेक कंपनी, जो वेब और मोबाइल ऐप बनाती है।","महाराष्ट्रातील शासन नोंदणीकृत टेक कंपनी, जी वेब व मोबाइल अ‍ॅप बनवते.","A government-registered tech company from Maharashtra building web and mobile apps.","Maharashtra ki government-registered tech company jo web aur mobile apps banati hai."],
+join:["हमारी लॉन्च कहानी से जुड़ें","आमच्या लॉन्चमध्ये सामील व्हा","Be part of our launch story","Humari launch story se judein"],
+h2o:["पहले 31 सदस्यों को पहले डिलीवरी चार्ज पर 50% छूट","पहिल्या 31 सदस्यांना पहिल्या डिलिव्हरी चार्जवर 50% सूट","First 31 members get 50% off the first delivery charge","Pehle 31 members ko pehle delivery charge par 50% off"],
+name:["पूरा नाम","पूर्ण नाव","Full name","Poora naam"],
+mob:["मोबाइल नंबर (WhatsApp वाला)","मोबाइल नंबर (WhatsApp चा)","Mobile number (WhatsApp)","Mobile number (WhatsApp wala)"],
+gen:["लिंग","लिंग","Gender","Gender"],
+agree:["मैं नीचे की शर्तों और प्राइवेसी पॉलिसी से सहमत हूँ","मला अटी व गोपनीयता धोरण मान्य आहे","I accept the Terms and Privacy Policy","Main Terms aur Privacy Policy se sehmat hoon"],
+submit:["मेरी सीट बुक करें","माझी सीट बुक करा","Book my seat","Meri seat book karein"],
+saving:["सेव हो रहा है…","सेव्ह होत आहे…","Saving…","Save ho raha hai…"],
+left:["बाकी सीटें: ","शिल्लक सीट: ","Seats left: ","Baaki seats: "],
+late:["<h3>माफ़ कीजिए, आप लेट हो गए! 🙏</h3><p>सभी 31 सीटें भर चुकी हैं।</p>","<h3>क्षमस्व, उशीर झाला! 🙏</h3><p>सर्व 31 सीट भरल्या आहेत.</p>","<h3>Sorry, you are late! 🙏</h3><p>All 31 seats are full.</p>","<h3>Sorry, you are late! 🙏</h3><p>Saari 31 seats bhar chuki hain.</p>"],
+booked:["आपकी सीट बुक है ✅","तुमची सीट बुक आहे ✅","Your seat is booked ✅","Aapki seat book hai ✅"],
+send:["नीचे बटन दबाकर WhatsApp संदेश भेजें। उसके बाद रेफरल कोड मिलेगा।","खालील बटण दाबून WhatsApp संदेश पाठवा. मग रेफरल कोड मिळेल.","Send the WhatsApp message below to get your referral code.","Neeche button se WhatsApp message bhejein, phir referral code milega."],
+wabtn:["WhatsApp पर भेजें","WhatsApp वर पाठवा","Send on WhatsApp","WhatsApp par bhejein"],
+err:["नहीं हो पाया। जानकारी और इंटरनेट जाँचकर दोबारा कोशिश करें।","झाले नाही. माहिती व इंटरनेट तपासून पुन्हा प्रयत्न करा.","That didn't work. Check details and internet, then retry.","Nahi ho paya. Details aur internet check karke dobara try karein."],
+gh:["सब्ज़ी पकड़ो गेम 🥕","भाजी पकडा गेम 🥕","Catch the veggies 🥕","Sabzi pakdo game 🥕"],
+gp:["सामान पकड़ें। 💣 👟 🧱 छुआ तो गेम ख़त्म!","सामान पकडा. 💣 👟 🧱 ला हात लावला तर गेम संपला!","Tap groceries. Touch 💣 👟 🧱 and it's game over!","Saaman pakdo. 💣 👟 🧱 chhua to game over!"],
+play:["गेम शुरू करें","गेम सुरू करा","Start game","Game shuru karein"],
+score:["स्कोर: ","स्कोअर: ","Score: ","Score: "],
+over:["गेम ख़त्म! स्कोर: ","गेम संपला! स्कोअर: ","Game over! Score: ","Game over! Score: "],
+rank:["आपकी रैंक: ","तुमचा क्रमांक: ","Your rank: ","Aapki rank: "],
+board:["🏆 टॉप 10 खिलाड़ी","🏆 टॉप 10 खेळाडू","🏆 Top 10 players","🏆 Top 10 players"],
+hello:["स्वागत है! अपना नाम लिखें","स्वागत आहे! तुमचे नाव लिहा","Welcome! Enter your name","Welcome! Apna naam likhein"],
+pub:["गेम रैंकिंग में आपका नाम सबको दिखेगा।","गेम रँकिंगमध्ये तुमचे नाव सर्वांना दिसेल.","Your name is shown publicly in the game ranking.","Game ranking me aapka naam sabko dikhega."],
+go:["आगे बढ़ें","पुढे चला","Continue","Aage badhein"]};
+const T=k=>S[k][LI[LANG]];
 </script>
 <script>
 (function () {
@@ -125,7 +215,7 @@ $(".hero-actions").insertAdjacentHTML("afterbegin", '<a class="primary-btn" href
 
 const text = {
  t: "<h3>Terms</h3><p>Offer pehle 31 registrations ke liye hai. Ek mobile number se ek hi form. 50% off sirf pehli delivery ke delivery charge par hai, saaman ki keemat par nahi. Referral code usi WhatsApp number par milega jo form me bhara hai. Galat ya fake jaankari wali entry cancel ho sakti hai. Delivery area aur timing ke hisaab se service milegi.</p>",
- p: "<h3>Privacy Policy</h3><p>Hum aapka naam, mobile number aur gender sirf is offer aur delivery se judi baat ke liye lete hain. Data Supabase database me save hota hai aur becha nahi jata. Apna data hatwane ke liye humein WhatsApp ya Instagram par message karein.</p>"
+ p: "<h3>Privacy Policy</h3><p>Game khelne par aapka naam aur score ranking me sabko dikhta hai. Hum aapka naam, mobile number aur gender sirf is offer aur delivery se judi baat ke liye lete hain. Data Supabase database me save hota hai aur becha nahi jata. Apna data hatwane ke liye humein WhatsApp ya Instagram par message karein.</p>"
 };
 document.querySelectorAll("[data-d]").forEach(a => a.onclick = e => {
   e.preventDefault(); $("#dtext").innerHTML = text[a.dataset.d]; $("#dlg").showModal();
@@ -137,20 +227,21 @@ const rpc = async (fn, body = {}) => {
   return r.json();
 };
 
+window.rpc = rpc;
 const form = $("#form"), msg = $("#msg");
 const wa = (n, m) => `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(
   `Namaste Pathri Home Delivery! Maine form bhar diya hai.\nNaam: ${n}\nMobile: ${m}\nMujhe 50% off wala referral code bhejiye.`);
 const done = (n, m, title) => {
-  form.innerHTML = `<h3>${title}</h3><p>Ab neeche button dabakar WhatsApp message <b>Send</b> karein. Uske baad aapko referral code milega, jisse 50% off milega.</p><a class="go" href="${wa(n, m)}">WhatsApp par bhejein</a>`;
+  form.innerHTML = `<h3>${title}</h3><p>${T("send")}</p><a class="go" href="${wa(n, m)}">${T("wabtn")}</a>`;
 };
-const late = () => form.innerHTML = "<h3>Sorry, you are late! 🙏</h3><p>Saari 31 seats bhar chuki hain. Aage ke offers ke liye Instagram par follow karein.</p>";
+const late = () => form.innerHTML = T("late");
 const seats = n => {
-  $("#left").textContent = n > 0 ? `Sirf ${n} seat baaki hain` : "Saari seats bhar gayi";
+  $("#left").textContent = T("left") + n;
   $("#fill").style.width = (31 - n) / 31 * 100 + "%";
 };
 
 let mine; try { mine = JSON.parse(localStorage.getItem("phd")); } catch (e) {}
-if (mine) done(mine.n, mine.m, "Aapki seat book hai ✅");
+if (mine) done(mine.n, mine.m, T("booked"));
 if (ready) rpc("seats_left").then(left => { seats(left); if (!left && !mine) late(); })
   .catch(() => $("#left").textContent = "31 seats, pehle aao pehle pao");
 else $("#left").textContent = "Booking jald shuru hogi";
@@ -160,20 +251,20 @@ form.onsubmit = async e => {
   if (!ready) return msg.textContent = "Booking abhi chalu nahi hui. Thodi der baad aayein.";
   const data = new URLSearchParams(new FormData(form)), btn = $("button", form);
   const n = data.get("name").trim(), m = data.get("mobile");
-  btn.disabled = true; btn.textContent = "Save ho raha hai…"; msg.textContent = "";
+  btn.disabled = true; btn.textContent = T("saving"); msg.textContent = "";
   try {
     const d = await rpc("register", { p_name: n, p_mobile: m, p_gender: data.get("gender"), p_terms: data.get("terms") === "yes" });
     if (d.status === "full") { seats(0); return late(); }
     if (d.status === "saved" || d.status === "duplicate") {
       try { localStorage.setItem("phd", JSON.stringify({ n, m })); } catch (e) {}
       seats(d.left);
-      return done(n, m, d.status === "saved" ? "Seat book ho gayi 🎉" : "Ye number pehle se registered hai");
+      return done(n, m, T("booked"));
     }
-    msg.textContent = "Naam aur mobile number sahi se bharein.";
+    msg.textContent = T("err");
   } catch (err) {
-    msg.textContent = "Connection nahi ho paya. Internet check karke dobara try karein.";
+    msg.textContent = T("err");
   }
-  btn.disabled = false; btn.textContent = "Meri seat book karein";
+  btn.disabled = false; btn.textContent = T("submit");
 };
 
 // 3D tilt
@@ -186,21 +277,49 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
     ["pointerleave", "pointerup", "pointercancel"].forEach(t => el.addEventListener(t, () => el.style.transform = ""));
   });
 
-// Game
-$("#play").onclick = () => {
-  const f = $("#field"), play = $("#play"); let score = 0, ticks = 0;
-  play.disabled = true; $("#score").textContent = "Score: 0";
-  const timer = setInterval(() => {
-    const b = document.createElement("button");
-    b.textContent = ["🥕","🍅","🥬","🍊","🥛","🍞"][Math.random() * 6 | 0];
-    b.style.left = Math.random() * 82 + "%"; f.append(b);
-    b.animate([{ top: "-60px" }, { top: "310px", transform: "rotate(220deg)" }], 2600).onfinish = () => b.remove();
-    b.onpointerdown = () => { $("#score").textContent = "Score: " + ++score; b.remove(); };
-    if (++ticks >= 40) {
-      clearInterval(timer); play.disabled = false; play.textContent = "Phir se khelein";
-      $("#score").textContent = `Shabash! Aapne ${score} pakde 🎉`;
-    }
-  }, 500);
+})();
+</script>
+<script>
+(function(){
+const q=s=>document.querySelector(s),db={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+document.documentElement.lang=LANG==="hl"?"hi-Latn":LANG;
+q(".hero-actions").insertAdjacentHTML("beforeend",'<a class="secondary-btn" href="#about"></a><a class="secondary-btn" href="https://www.instagram.com/pathrihomedelivery/" target="_blank" rel="noopener">Instagram</a>');
+q("#menuBtn").insertAdjacentHTML("beforebegin",'<select id="lang" aria-label="Language"><option value="hi">🌐 हिंदी</option><option value="mr">🌐 मराठी</option><option value="en">🌐 English</option><option value="hl">🌐 Hinglish</option></select>');
+q("#lang").value=LANG;q("#lang").onchange=e=>{db.set("lang",e.target.value);location.reload()};
+const set=(s,k)=>{const e=q(s);if(e)e.innerHTML=T(k)};
+[['.hero-actions a[href="#offer"]',"book"],['.hero-actions a[href="#countdown"]',"count"],['.hero-actions a[href="#about"]',"about"],['#nav a[href="#countdown"]',"count"],['#nav a[href="#about"]',"about"],[".pill","made"],["h1","h1"],[".hero p","desc"],["#ctitle","big"],["#countdown p","launch"],["#ft","gift"],["#fx","tap"],["#surprise","reveal"],["#about article h3","a1"],["#about article p","a2"],["#ayanix h3","t1"],["#ayanix p","t2"],["main>section.card:not([id]):not(.fun-card) h2","join"],["#offer h2","h2o"],["#game h2","gh"],["#game p","gp"],["#play","play"]].forEach(a=>set(...a));
+const label=(n,k)=>{const i=q(`#form [name=${n}]`);if(i)i.closest("label").firstChild.textContent=T(k)};
+label("name","name");label("mobile","mob");label("gender","gen");set("#form>button","submit");
+const ag=q("#form .agree span");if(ag){const l=[...ag.querySelectorAll("a")];ag.replaceChildren(T("agree")+" (",l[0]," · ",l[1],")")}
+const tk=q(".ticket");if(tk)tk.innerHTML="<b>50% OFF</b>PHD Delivery";
+let n=0;q("#surprise").onclick=()=>{const f=T("fun").split("|");q("#ft").textContent=f[n++%f.length]};
+
+// name popup
+let player=db.get("pid");if(!player){player=crypto.randomUUID();db.set("pid",player)}
+let me=db.get("pname")||"";
+const fill=()=>{const i=q("#form [name=name]");if(i&&!i.value)i.value=me};
+if(me)fill();else{
+ document.body.insertAdjacentHTML("beforeend",`<dialog id="who"><form><h3>${T("hello")}</h3><input required minlength="2" maxlength="30" style="width:100%;font-size:16px;padding:12px;margin-bottom:8px"><p>${T("pub")}</p><button class="btn">${T("go")}</button></form></dialog>`);
+ const d=q("#who");d.oncancel=e=>e.preventDefault();d.onclose=()=>{if(!me)d.showModal()};
+ d.querySelector("form").onsubmit=e=>{e.preventDefault();const v=d.querySelector("input").value.trim();if(v.length<2)return;me=v;db.set("pname",v);d.close();fill()};
+ d.showModal();
+}
+
+// game + ranking
+q("#game").insertAdjacentHTML("beforeend",`<p id="myrank"></p><h3>${T("board")}</h3><ol id="board" style="text-align:left;max-width:320px;margin:auto"></ol>`);
+const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.map(r=>{const li=document.createElement("li");li.textContent=`${r.name} — ${r.score}`;return li}))}).catch(()=>{});
+top();q("#score").textContent=T("score")+0;
+q("#play").onclick=()=>{
+ const f=q("#field"),play=q("#play");let score=0,ticks=0,on=true;play.disabled=true;q("#score").textContent=T("score")+0;
+ const end=()=>{if(!on)return;on=false;clearInterval(timer);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score;
+  rpc("submit_score",{p_player:player,p_name:me,p_score:score}).then(r=>{if(r)q("#myrank").textContent=T("rank")+"#"+r;top()}).catch(()=>{})};
+ const timer=setInterval(()=>{
+  if(++ticks>60)return end();
+  const bad=Math.random()<.3,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
+  b.textContent=list[Math.random()*list.length|0];b.style.left=Math.random()*82+"%";f.append(b);
+  b.animate([{top:"-60px"},{top:"310px"}],2600).onfinish=()=>b.remove();
+  b.onpointerdown=()=>{if(bad)return end();q("#score").textContent=T("score")+ ++score;b.remove()};
+ },500);
 };
 })();
 </script>
