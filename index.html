@@ -163,7 +163,7 @@ send:["नीचे बटन दबाकर WhatsApp संदेश भेज
 wabtn:["WhatsApp पर भेजें","WhatsApp वर पाठवा","Send on WhatsApp","WhatsApp par bhejein"],
 err:["नहीं हो पाया। जानकारी और इंटरनेट जाँचकर दोबारा कोशिश करें।","झाले नाही. माहिती व इंटरनेट तपासून पुन्हा प्रयत्न करा.","That didn't work. Check details and internet, then retry.","Nahi ho paya. Details aur internet check karke dobara try karein."],
 gh:["सब्ज़ी पकड़ो गेम 🥕","भाजी पकडा गेम 🥕","Catch the veggies 🥕","Sabzi pakdo game 🥕"],
-gp:["सामान पकड़ें। 💣 👟 🧱 छुआ तो गेम ख़त्म!","सामान पकडा. 💣 👟 🧱 ला हात लावला तर गेम संपला!","Tap groceries. Touch 💣 👟 🧱 and it's game over!","Saaman pakdo. 💣 👟 🧱 chhua to game over!"],
+gp:["3 सामान छूटे या 💣 👟 🧱 छुआ तो गेम ख़त्म!","3 वस्तू सुटल्या किंवा 💣 👟 🧱 ला हात लावला तर गेम संपला!","Miss 3 items or touch 💣 👟 🧱 and it's game over!","3 saaman chhoote ya 💣 👟 🧱 chhua to game over!"],
 play:["गेम शुरू करें","गेम सुरू करा","Start game","Game shuru karein"],
 score:["स्कोर: ","स्कोअर: ","Score: ","Score: "],
 over:["गेम ख़त्म! स्कोर: ","गेम संपला! स्कोअर: ","Game over! Score: ","Game over! Score: "],
@@ -343,16 +343,16 @@ q("#game").insertAdjacentHTML("beforeend",`<p id="myrank"></p><h3>${T("board")}<
 const top=()=>rpc("top_scores").then(rows=>{q("#board").replaceChildren(...rows.map(r=>{const li=document.createElement("li");li.textContent=`${r.name} — ${r.score}`;return li}))}).catch(()=>{});
 top();q("#score").textContent=T("score")+0;
 q("#play").onclick=()=>{
- const f=q("#field"),play=q("#play");let score=0,ticks=0,on=true;play.disabled=true;q("#score").textContent=T("score")+0;
+ const f=q("#field"),play=q("#play");let score=0,miss=0,on=true;const show=()=>q("#score").textContent=T("score")+score+" · ❌ "+miss+"/3";play.disabled=true;
  const end=()=>{if(!on)return;on=false;clearInterval(timer);f.replaceChildren();play.disabled=false;q("#score").textContent=T("over")+score;
   rpc("submit_score",{p_player:player,p_name:me,p_score:score}).then(r=>{if(r)q("#myrank").textContent=T("rank")+"#"+r;top()}).catch(()=>{})};
  const timer=setInterval(()=>{
-  if(++ticks>60)return end();
   const bad=Math.random()<.3,list=bad?["💣","👟","🧱"]:["🥕","🍅","🥬","🍊","🥛","🍞"],b=document.createElement("button");
   b.textContent=list[Math.random()*list.length|0];b.style.left=Math.random()*82+"%";f.append(b);
-  b.animate([{top:"-60px"},{top:"310px"}],2600).onfinish=()=>b.remove();
-  b.onpointerdown=()=>{if(bad)return end();q("#score").textContent=T("score")+ ++score;b.remove()};
+  b.animate([{top:"-60px"},{top:"310px"}],Math.max(1400,2600-score*20)).onfinish=()=>{if(!on||!b.isConnected)return;b.remove();if(!bad){miss++;show();if(miss>=3)end()}};
+  b.onpointerdown=()=>{if(bad)return end();score++;b.remove();show()};
  },500);
+ show();
 };
 })();
 </script>
